@@ -1,8 +1,6 @@
 # NovaSDR Documentation
 
-<p align="center">
-  <img src="assets/novasdr-banner.svg" alt="NovaSDR" width="900">
-</p>
+<h1 align="center">NovaSDR</h1>
 
 <p align="center">
   <a href="https://github.com/Steven9101/novasdr-develop/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/badge/license-GPL--3.0--only-blue"></a>
@@ -57,10 +55,6 @@ rx_sdr -d driver=sdrplay -f 7100000 -s 2000000 - | ./target/release/novasdr-serv
 - Known issues and fixes: [Troubleshooting](TROUBLESHOOTING)
 
 ## System overview
-
-<p align="center">
-  <img src="assets/pipeline-fft.svg" alt="DSP pipeline" width="980">
-</p>
 
 ## Startup sequence (browser)
 
