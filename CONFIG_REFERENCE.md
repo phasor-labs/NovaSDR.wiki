@@ -1,0 +1,69 @@
+# Configuration Reference
+
+This document enumerates the configuration keys consumed by the Rust backend.
+
+## `[server]`
+
+| Key | Type | Default | Notes |
+|---|---:|---:|---|
+| `port` | int | `9002` | Listen port |
+| `host` | string | `"0.0.0.0"` | Bind address |
+| `html_root` | string | `"html/"` | Static UI directory (e.g. `frontend/dist/`) |
+| `otherusers` | int | `1` | Enables “other users” overlays (`/events` `signal_changes`) |
+| `threads` | int | `1` | Currently reserved (Tokio runtime handles concurrency) |
+
+## `[websdr]`
+
+| Key | Type | Default | Notes |
+|---|---:|---:|---|
+| `register_online` | bool | `false` | Reserved (listing integration not ported yet) |
+| `name` | string | `"NovaSDR"` | Used by `/server-info.json` |
+| `antenna` | string | `""` | Informational |
+| `grid_locator` | string | `"-"` | Used by UI and settings |
+| `hostname` | string | `""` | Informational |
+| `operator` | string | `""` | Used by `/server-info.json` |
+| `email` | string | `""` | Used by `/server-info.json` |
+| `callsign_lookup_url` | string | `"https://www.qrz.com/db/"` | UI link |
+| `chat_enabled` | bool | `true` | Enables chat in UI |
+
+## `[limits]`
+
+Enforced at WebSocket connection time. When the limit is reached, new connections are rejected with HTTP `429`.
+
+| Key | Type | Default |
+|---|---:|---:|
+| `audio` | int | `1000` |
+| `waterfall` | int | `1000` |
+| `events` | int | `1000` |
+
+## `[input]`
+
+| Key | Type | Required | Notes |
+|---|---:|---:|---|
+| `sps` | int | yes | Input sample rate (samples/sec) |
+| `frequency` | int | yes | Center frequency (Hz) |
+| `signal` | `"iq"` \| `"real"` | yes | Determines FFT layout |
+| `fft_size` | int | no | Must be power-of-two for the FFT engine |
+| `brightness_offset` | int | no | Waterfall visual offset |
+| `audio_sps` | int | no | Target audio rate; used to derive `audio_max_fft_size` |
+| `waterfall_size` | int | no | Target waterfall width at client; drives downsample level selection |
+| `waterfall_compression` | `"zstd"` | no | Only `zstd` supported |
+| `audio_compression` | `"flac"` | no | Only `flac` supported |
+| `accelerator` | `"none"` | no | GPU acceleration not supported |
+| `smeter_offset` | int | no | UI-only offset |
+
+### `[input.driver]`
+
+| Key | Type | Required | Notes |
+|---|---:|---:|---|
+| `name` | string | yes | Must be `"stdin"` |
+| `format` | string | yes | `u8`, `s8`, `u16`, `s16`, `cs16`, `f32`, `cf32`, `f64` |
+
+### `[input.defaults]`
+
+| Key | Type | Required | Notes |
+|---|---:|---:|---|
+| `frequency` | int | no | `-1` means “center” |
+| `modulation` | string | no | `USB`, `LSB`, `AM`, `SAM`, `FM`, `WBFM` |
+
+The backend clamps the derived default `(l,r)` audio window to `audio_max_fft_size` so `/audio` always starts.
