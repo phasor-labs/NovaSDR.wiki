@@ -21,6 +21,30 @@ cd novasdr-develop
 cargo build -p novasdr-server --release
 ```
 
+<details>
+<summary><strong>Optional: clFFT (OpenCL) acceleration</strong></summary>
+
+NovaSDR can optionally use `clFFT` for the forward complex FFT when `input.accelerator = "clfft"`.
+
+Build:
+
+```bash
+cargo build -p novasdr-server --release --features clfft
+```
+
+Notes:
+
+- Requires an OpenCL runtime/driver for your GPU.
+- Requires the `clFFT` library to be installed and discoverable by the linker/loader.
+- Real-input FFT is currently CPU-backed even when `clfft` is enabled.
+
+Select platform/device (optional):
+
+- `NOVASDR_OPENCL_PLATFORM=0`
+- `NOVASDR_OPENCL_DEVICE=0`
+
+</details>
+
 ## Frontend
 
 ```bash

@@ -49,7 +49,7 @@ Enforced at WebSocket connection time. When the limit is reached, new connection
 | `waterfall_size` | int | no | Target waterfall width at client; drives downsample level selection |
 | `waterfall_compression` | `"zstd"` | no | Only `zstd` supported |
 | `audio_compression` | `"flac"` | no | Only `flac` supported |
-| `accelerator` | `"none"` | no | GPU acceleration not supported |
+| `accelerator` | `"none"` \| `"clfft"` | no | `clfft` is optional and requires building with `--features clfft` + a working OpenCL + clFFT install |
 | `smeter_offset` | int | no | UI-only offset |
 
 ### `[input.driver]`
