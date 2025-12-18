@@ -32,18 +32,18 @@ This documentation is written to be sufficient for first-time installation and d
 ## System overview
 
 ```mermaid
-flowchart TB
-  subgraph Browser["Browser"]
-    UI["UI (Svelte)"]
-    UI -->|WS commands| A["/audio"]
-    UI -->|WS commands| W["/waterfall"]
-    UI -->|WS connect| E["/events"]
-    UI -->|WS connect| C["/chat"]
+graph TB
+  subgraph Browser
+    UI[UI Svelte]
+    UI -->|WS commands| A[audio]
+    UI -->|WS commands| W[waterfall]
+    UI -->|WS connect| E[events]
+    UI -->|WS connect| C[chat]
   end
 
-  subgraph Server["NovaSDR server (Rust)"]
-    HTTP["HTTP static files"]
-    DSP["DSP thread\n(stdin -> FFT -> fan-out)"]
+  subgraph Server
+    HTTP[HTTP static files]
+    DSP[DSP thread stdin to FFT to fanout]
     A --> DSP
     W --> DSP
     E --> DSP
@@ -51,8 +51,8 @@ flowchart TB
     HTTP --> UI
   end
 
-  DSP -->|FLAC-in-CBOR| A
-  DSP -->|Zstd-stream(CBOR)| W
+  DSP -->|FLAC in CBOR| A
+  DSP -->|Zstd stream CBOR| W
   DSP -->|JSON| E
   DSP -->|JSON| C
 ```
@@ -62,9 +62,9 @@ flowchart TB
 ```mermaid
 sequenceDiagram
   participant UI as Browser UI
-  participant A as /audio
-  participant W as /waterfall
-  participant E as /events
+  participant A as audio
+  participant W as waterfall
+  participant E as events
 
   UI->>A: WS connect
   A-->>UI: settings JSON

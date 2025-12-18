@@ -5,16 +5,16 @@ Audio is derived from slices of the FFT spectrum and streamed to browsers.
 ## Overview
 
 ```mermaid
-flowchart LR
-  A[Spectrum slice (Complex32)] --> B[Bin mapping to baseband]
-  B --> C[IFFT → time domain]
-  C --> D[Overlap-add (50 percent)]
+graph LR
+  A[Spectrum slice Complex32] --> B[Bin mapping to baseband]
+  B --> C[IFFT to time domain]
+  C --> D[Overlap add 50 percent]
   D --> E[DC removal]
   E --> F[AGC]
-  F --> G[Quantize (i8)]
-  G --> H[FLAC encode (8-bit)]
+  F --> G[Quantize i8]
+  G --> H[FLAC encode 8 bit]
   H --> I[CBOR packet]
-  I --> J[/audio WS binary]
+  I --> J[audio websocket frames]
 ```
 
 ## Modes

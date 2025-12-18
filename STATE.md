@@ -25,4 +25,3 @@ Implementation: `crates/novasdr-server/src/state.rs`
 ## Marker updates
 
 `markers.json` is polled periodically and embedded into the initial settings JSON.
-

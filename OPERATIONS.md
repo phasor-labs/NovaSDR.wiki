@@ -18,6 +18,15 @@ Memory pressure is driven by:
 
 ## Observability
 
-The Rust backend currently emits limited logs. For production:
-- add structured tracing at the WebSocket and DSP fan-out boundaries
-- add bounded channels with drop policy for slow clients
+NovaSDR uses `tracing` and writes logs to stderr by default.
+
+Configuration:
+
+- `--debug` enables more verbose logs for the NovaSDR crates.
+- `RUST_LOG` overrides filtering completely (example: `RUST_LOG=info,novasdr_server=debug`).
+- By default, logs are also written to rotating files under `./logs/`. Disable with `--no-file-log`.
+
+Operational signals:
+
+- Slow clients are protected by bounded per-client queues; when the queue is full, audio/waterfall frames are dropped for that client rather than buffering unbounded memory.
+- If you expect many clients, tune `[limits]` and consider increasing queue sizes in `crates/novasdr-server/src/state.rs`.

@@ -10,16 +10,16 @@
 ## Runtime topology
 
 ```mermaid
-flowchart TB
-  subgraph Tokio["Tokio runtime"]
+graph TB
+  subgraph Tokio
     HTTP[HTTP static files]
-    WS1[/audio ws/]
-    WS2[/waterfall ws/]
-    WS3[/events ws/]
-    WS4[/chat ws/]
+    WS1[audio websocket]
+    WS2[waterfall websocket]
+    WS3[events websocket]
+    WS4[chat websocket]
   end
 
-  subgraph DSP["DSP thread"]
+  subgraph DSP
     IN[stdin] --> SR[SampleReader]
     SR --> FFT[FftEngine]
     FFT --> FAN[Fan-out]

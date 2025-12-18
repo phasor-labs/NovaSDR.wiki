@@ -1,25 +1,25 @@
 # DSP Pipeline
 
 This document describes the runtime DSP path in the Rust backend:
-stdin → sample conversion → overlapped FFT → spectrum distribution → audio/waterfall fan-out.
+stdin to sample conversion to overlapped FFT to spectrum distribution to audio and waterfall fan-out.
 
 ## High-level dataflow
 
 ```mermaid
-flowchart LR
-  A[stdin: raw samples] --> B[SampleReader: format → f32]
-  B --> C[Overlap buffer (50 percent)]
-  C --> D[FFT Engine]
-  D --> E[Spectrum (Complex32)]
-  D --> F[Quantized waterfall levels (i8)]
-  E --> G[Per-client audio slice]
-  F --> H[Per-client waterfall slice]
-  G --> I[Demod + AGC + quantize]
+graph LR
+  A[stdin raw samples] --> B[SampleReader format to f32]
+  B --> C[Overlap buffer 50 percent]
+  C --> D[FFT engine]
+  D --> E[Spectrum Complex32]
+  D --> F[Waterfall levels i8]
+  E --> G[Audio slice per client]
+  F --> H[Waterfall slice per client]
+  G --> I[Demod AGC quantize]
   I --> J[FLAC encoder]
-  J --> K[/audio WS binary packets]
+  J --> K[audio websocket frames]
   H --> L[CBOR packet]
-  L --> M[Zstd stream encoder]
-  M --> N[/waterfall WS binary packets]
+  L --> M[Zstd stream]
+  M --> N[waterfall websocket frames]
 ```
 
 ## Overlap model (50 percent)

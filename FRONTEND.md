@@ -7,9 +7,9 @@ The Svelte UI expects the WebSocket and packet formats described in `PROTOCOL.md
 ```mermaid
 sequenceDiagram
   participant UI as Browser UI
-  participant A as /audio
-  participant W as /waterfall
-  participant E as /events
+  participant A as audio
+  participant W as waterfall
+  participant E as events
 
   UI->>A: WS connect
   A-->>UI: settings JSON (text)
