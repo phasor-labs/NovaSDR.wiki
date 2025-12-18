@@ -7,6 +7,17 @@ The Rust backend supports:
 - `input.audio_compression = "flac"`
 - `input.accelerator = "none"`
 
+## Online listing registration
+
+NovaSDR can periodically publish basic server information to an SDR list service.
+
+Configuration:
+
+- `websdr.register_online = true`
+- `websdr.register_url = "https://sdr-list.xyz/api/update_websdr"` (default)
+
+The registration payload includes server name, antenna, grid locator, hostname, port, user count, bandwidth and center frequency.
+
 ## Minimal working config
 
 ```toml
