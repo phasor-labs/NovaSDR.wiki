@@ -7,6 +7,50 @@ The Rust backend supports:
 - `input.audio_compression = "flac"`
 - `input.accelerator = "none"`
 
+## Minimal working config
+
+```toml
+[server]
+host = "0.0.0.0"
+port = 9002
+html_root = "frontend/dist/"
+
+[websdr]
+name = "NovaSDR"
+operator = "operator"
+email = "operator@example.com"
+grid_locator = "-"
+chat_enabled = true
+
+[limits]
+audio = 1000
+waterfall = 1000
+events = 1000
+
+[input]
+sps = 2048000
+frequency = 100900000
+signal = "iq"
+fft_size = 131072
+audio_sps = 12000
+waterfall_size = 1024
+waterfall_compression = "zstd"
+audio_compression = "flac"
+accelerator = "none"
+smeter_offset = 0
+
+[input.driver]
+name = "stdin"
+format = "u8"
+
+[input.defaults]
+frequency = -1
+modulation = "USB"
+```
+
+> [!NOTE]
+> `server.html_root` must point to the built frontend output directory (typically `frontend/dist/`).
+
 ## Important derived values
 
 Some runtime values are derived from the configuration:
@@ -32,3 +76,13 @@ The server clamps the default audio window (`input.defaults`) to fit into `audio
 - `cs16`, `cf32` (interleaved IQ, re/im pairs)
 
 Match this to whatever tool you pipe into NovaSDR.
+
+<details>
+<summary><strong>Choosing a sensible FFT size</strong></summary>
+
+- Larger `fft_size` increases frequency resolution but costs CPU and memory.
+- Smaller `fft_size` reduces CPU but makes tuning and demodulation less selective.
+
+If you are unsure, start with `131072` at `sps` up to a few MSPS, then tune based on CPU usage.
+
+</details>

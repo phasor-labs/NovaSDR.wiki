@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#111a33"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7c3aed"/>
+      <stop offset="1" stop-color="#22c55e"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="260" rx="24" fill="url(#bg)"/>
+
+  <g opacity="0.9">
+    <path d="M70 190 C 180 80, 300 240, 420 120 C 520 20, 640 210, 760 95 C 860 5, 980 210, 1130 70"
+          fill="none" stroke="url(#accent)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M70 210 C 190 120, 310 250, 430 150 C 530 70, 650 230, 770 130 C 870 55, 990 210, 1130 105"
+          fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+  </g>
+
+  <g filter="url(#shadow)">
+    <text x="84" y="132"
+          font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial"
+          font-size="72" font-weight="800" fill="#e5e7eb" letter-spacing="0.5">
+      NovaSDR
+    </text>
+    <text x="86" y="186"
+          font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial"
+          font-size="22" font-weight="500" fill="#9ca3af">
+      WebSDR server · Waterfall and audio streaming · Rust backend
+    </text>
+  </g>
+
+  <g>
+    <rect x="930" y="38" width="228" height="54" rx="14" fill="#0b1226" stroke="#223055"/>
+    <text x="1044" y="72"
+          text-anchor="middle"
+          font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace"
+          font-size="18" font-weight="600" fill="#cbd5e1">
+      GPL-3.0-only
+    </text>
+  </g>
+</svg>
+

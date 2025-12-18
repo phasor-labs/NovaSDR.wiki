@@ -1,11 +1,22 @@
 # NovaSDR Documentation
 
-NovaSDR is a WebSDR server that streams:
+<p align="center">
+  <img src="assets/novasdr-banner.svg" alt="NovaSDR" width="900">
+</p>
 
-- Waterfall/spectrum data to a browser UI (real-time)
-- Demodulated audio to the browser (real-time)
+<p align="center">
+  <a href="https://github.com/Steven9101/novasdr-develop/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/badge/license-GPL--3.0--only-blue"></a>
+  <img alt="Backend" src="https://img.shields.io/badge/backend-Rust-orange">
+  <img alt="Audio" src="https://img.shields.io/badge/audio-FLAC-informational">
+  <img alt="Waterfall" src="https://img.shields.io/badge/waterfall-Zstd-informational">
+  <img alt="Transport" src="https://img.shields.io/badge/transport-WebSocket-informational">
+</p>
 
-This documentation is written to be sufficient for first-time installation and day-2 operations.
+NovaSDR is a WebSDR server that streams waterfall/spectrum data and demodulated audio to a browser UI.
+
+> [!NOTE]
+> The GitHub wiki is the main entrypoint:
+> `https://github.com/Steven9101/novasdr-develop/wiki`
 
 ## Quick start (typical workflow)
 
@@ -17,6 +28,22 @@ This documentation is written to be sufficient for first-time installation and d
    - RTL-SDR: `rtl_sdr -g 48 -f 100900000 -s 2048000 - | ./target/release/novasdr-server -c config.toml`
 
 5. Open: `http://localhost:9002`
+
+<details>
+<summary><strong>Example device commands</strong></summary>
+
+```bash
+# RTL-SDR
+rtl_sdr -g 48 -f 100900000 -s 2048000 - | ./target/release/novasdr-server -c config.toml
+
+# HackRF
+hackrf_transfer -r - -f 100900000 -s 8000000 | ./target/release/novasdr-server -c config.example.hackrf.toml
+
+# SDRplay (SoapySDR)
+rx_sdr -d driver=sdrplay -f 7100000 -s 2000000 - | ./target/release/novasdr-server -c config-rsp1a.toml
+```
+
+</details>
 
 ## What to read next
 
@@ -31,31 +58,9 @@ This documentation is written to be sufficient for first-time installation and d
 
 ## System overview
 
-```mermaid
-graph TB
-  subgraph Browser
-    UI[UI Svelte]
-    UI -->|WS commands| A[audio]
-    UI -->|WS commands| W[waterfall]
-    UI -->|WS connect| E[events]
-    UI -->|WS connect| C[chat]
-  end
-
-  subgraph Server
-    HTTP[HTTP static files]
-    DSP[DSP thread stdin to FFT to fanout]
-    A --> DSP
-    W --> DSP
-    E --> DSP
-    C --> DSP
-    HTTP --> UI
-  end
-
-  DSP -->|FLAC in CBOR| A
-  DSP -->|Zstd stream CBOR| W
-  DSP -->|JSON| E
-  DSP -->|JSON| C
-```
+<p align="center">
+  <img src="assets/pipeline-fft.svg" alt="DSP pipeline" width="980">
+</p>
 
 ## Startup sequence (browser)
 
@@ -76,10 +81,6 @@ sequenceDiagram
 
 ## Documentation publishing
 
-The GitHub wiki is the readable entrypoint:
+The repository `docs/` directory is synced into the GitHub wiki using:
 
-`https://github.com/Steven9101/novasdr-develop/wiki`
-
-The repository `docs/` directory is the source-of-truth and is synced into the wiki using:
-
-`tools/publish_wiki.sh`
+`tools/publish_wiki.sh Steven9101/novasdr-develop`
