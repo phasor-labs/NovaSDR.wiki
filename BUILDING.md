@@ -36,7 +36,7 @@ Notes:
 
 - Requires an OpenCL runtime/driver for your GPU.
 - Requires the `clFFT` library to be installed and discoverable by the linker/loader.
-- Real-input FFT is currently CPU-backed even when `clfft` is enabled.
+- Both IQ and real-input forward FFT are GPU-backed when `clfft` is enabled.
 
 Select platform/device (optional):
 
