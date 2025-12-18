@@ -13,4 +13,5 @@
 - [Frontend](FRONTEND)
 - [Operations](OPERATIONS)
 - [Troubleshooting](TROUBLESHOOTING)
+- [Contributing](CONTRIBUTING)
 - [Licensing](LICENSING)
