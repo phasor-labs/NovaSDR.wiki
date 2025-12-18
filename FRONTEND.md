@@ -1,6 +1,6 @@
 # Frontend Integration
 
-The Svelte UI expects the WebSocket and packet formats described in PROTOCOL.md`.
+The Svelte UI expects the WebSocket and packet formats described in `PROTOCOL.md`.
 
 ## Startup sequence
 
@@ -32,4 +32,3 @@ The UI uses the WASM decoder in `frontend/src/modules/phantomsdrdsp_bg.wasm`.
 Expectations:
 - audio stream bytes are FLAC (mono, 8-bit samples)
 - packets are CBOR maps with a `data` field containing FLAC bytes
-

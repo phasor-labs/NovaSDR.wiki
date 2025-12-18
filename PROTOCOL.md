@@ -18,7 +18,7 @@ On `/audio` and `/waterfall`, the first WebSocket message is a JSON object conta
 - `defaults` (default tuning window + mode)
 - `waterfall_compression` (`"zstd"`)
 - `audio_compression` (`"flac"`)
-- `overlap`, `fft_overlap` (both `fft_size/2` for the 50% overlap model)
+- `overlap`, `fft_overlap` (both `fft_size/2` for the 50 percent overlap model)
 - `markers` (stringified JSON; optional file `markers.json`)
 
 The frontend expects this message before any binary frames.

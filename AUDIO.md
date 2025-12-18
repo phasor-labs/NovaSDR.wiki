@@ -8,7 +8,7 @@ Audio is derived from slices of the FFT spectrum and streamed to browsers.
 flowchart LR
   A[Spectrum slice (Complex32)] --> B[Bin mapping to baseband]
   B --> C[IFFT → time domain]
-  C --> D[Overlap-add (50%)]
+  C --> D[Overlap-add (50 percent)]
   D --> E[DC removal]
   E --> F[AGC]
   F --> G[Quantize (i8)]
