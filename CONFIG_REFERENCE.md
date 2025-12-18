@@ -16,7 +16,8 @@ This document enumerates the configuration keys consumed by the Rust backend.
 
 | Key | Type | Default | Notes |
 |---|---:|---:|---|
-| `register_online` | bool | `false` | Reserved (listing integration not ported yet) |
+| `register_online` | bool | `false` | Enables periodic registration updates to `register_url` |
+| `register_url` | string | `"https://sdr-list.xyz/api/update_websdr"` | Registration endpoint |
 | `name` | string | `"NovaSDR"` | Used by `/server-info.json` |
 | `antenna` | string | `""` | Informational |
 | `grid_locator` | string | `"-"` | Used by UI and settings |
