@@ -23,3 +23,19 @@ CI runs on pull requests targeting `main` or `develop` and validates:
 - lint (`cargo clippy --workspace --all-targets -- -D warnings`)
 - compile-only check for the optional clFFT feature (`cargo check -p novasdr-server --features clfft`)
 
+## Releases
+
+Releases are created from `main` using a version tag.
+
+1. Merge `develop` into `main`.
+2. Tag the merge commit (example):
+
+   ```bash
+   git tag v0.1.0
+   git push origin v0.1.0
+   ```
+
+3. The `release` workflow builds and publishes artifacts for:
+   - Linux (x86_64)
+   - Windows (x86_64)
+   - Raspberry Pi (aarch64 and armv7)
