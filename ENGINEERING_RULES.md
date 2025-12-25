@@ -4,7 +4,7 @@ This document defines the engineering standards for NovaSDR.
 
 ## Core philosophy
 
-Write code as if it will be read, audited, extended, and maintained for 5â€“10 years.
+Write code as if it will be read, audited, extended, and maintained for 5-10 years.
 
 - Prefer explicitness over cleverness.
 - Prefer boring correctness over abstraction.
@@ -158,4 +158,4 @@ Minimize dependencies. Each dependency must be justified and should be well-main
 - Commented-out code
 - Debug hacks
 - Magic constants
-- â€œWeâ€™ll fix this laterâ€ implementations
+- "We'll fix this later" implementations

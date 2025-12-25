@@ -9,7 +9,7 @@ This document enumerates the configuration keys consumed by the Rust backend.
 | `port` | int | `9002` | Listen port |
 | `host` | string | `"0.0.0.0"` | Bind address |
 | `html_root` | string | `"html/"` | Static UI directory (e.g. `frontend/dist/`) |
-| `otherusers` | int | `1` | Enables â€œother usersâ€ overlays (`/events` `signal_changes`) |
+| `otherusers` | int | `1` | Enables "other users" overlays (`/events` `signal_changes`) |
 | `threads` | int | `1` | Currently reserved (Tokio runtime handles concurrency) |
 
 ## `[websdr]`
@@ -83,7 +83,7 @@ Used when `input.driver.name = "rtl_tcp"`.
 
 | Key | Type | Required | Notes |
 |---|---:|---:|---|
-| `frequency` | int | no | `-1` means â€œcenterâ€ |
+| `frequency` | int | no | `-1` means "center" |
 | `modulation` | string | no | `USB`, `LSB`, `AM`, `SAM`, `FM`, `WBFM` |
 
 The backend clamps the derived default `(l,r)` audio window to `audio_max_fft_size` so `/audio` always starts.

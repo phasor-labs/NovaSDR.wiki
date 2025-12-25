@@ -16,7 +16,7 @@ NovaSDR uses a simple two-branch model.
 5. When a release is ready, open a PR from `develop` into `main`.
 
 > [!IMPORTANT]
-> If you want to make changes, **do not create a separate â€œnewâ€ repository**.
+> If you want to make changes, **do not create a separate "new" repository**.
 > Please **fork** and open a PR so maintainers and upstream attribution remain visible.
 
 ## CI behavior

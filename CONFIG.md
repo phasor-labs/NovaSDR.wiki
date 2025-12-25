@@ -141,7 +141,7 @@ time_per_frame = (fft_size / 2) / sample_rate
 
 **Guidelines:**
 
-- **Target frame rate:** 20â€“60 fps is a good practical range
+- **Target frame rate:** 20-60 fps is a good practical range
 - **Frequency resolution:** `sample_rate / fft_size` Hz per bin
 - **Processing headroom:** Larger FFT needs more time; ensure frame budget is adequate
 
@@ -157,17 +157,17 @@ time_per_frame = (fft_size / 2) / sample_rate
 **Example calculations (20 MSPS):**
 
 - With `fft_size = 524288`:
-  - Frame rate â‰ˆ \(20,000,000 / (524,288 / 2)\) â‰ˆ 76 fps
-  - Time budget â‰ˆ 13 ms per frame
+  - Frame rate ~ `20,000,000 / (524,288 / 2)` ~ 76 fps
+  - Time budget ~ 13 ms per frame
 - With `fft_size = 1048576`:
-  - Frame rate â‰ˆ \(20,000,000 / (1,048,576 / 2)\) â‰ˆ 38 fps
-  - Time budget â‰ˆ 26 ms per frame
+  - Frame rate ~ `20,000,000 / (1,048,576 / 2)` ~ 38 fps
+  - Time budget ~ 26 ms per frame
 
-In practice, for 10â€“30 MSPS, `fft_size` in the **500kâ€“1M** range is a common sweet spot. For example, an Intel HD 530-class machine can run this range with headroom (observed ~60% utilization in typical configurations).
+In practice, for 10-30 MSPS, `fft_size` in the **500k-1M** range is a common sweet spot. For example, an Intel HD 530-class machine can run this range with headroom (observed ~60% utilization in typical configurations).
 
 **Performance tips:**
 
-1. Start with a larger FFT at high sample rates (10â€“30 MSPS: 500kâ€“1M), then adjust based on CPU/GPU load.
+1. Start with a larger FFT at high sample rates (10-30 MSPS: 500k-1M), then adjust based on CPU/GPU load.
 2. Use `accelerator = "clfft"` (GPU) for high sample rates (requires `--features clfft`).
 3. Monitor logs for `waterfall frame skip` to see how much work is being throttled under load.
 4. See [TROUBLESHOOTING.md](TROUBLESHOOTING) for tuning guidance.

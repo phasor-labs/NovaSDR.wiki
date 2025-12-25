@@ -12,7 +12,7 @@ NovaSDR is licensed under the GNU General Public License, Version 3 (GPLv3).
 
 This section is a practical summary intended for developers. It is not legal advice.
 
-- **GPLv3 is a â€œcopyleftâ€ license**: if you distribute NovaSDR (or a modified version), you must provide the corresponding source code under GPLv3 terms.
+- **GPLv3 is a "copyleft" license**: if you distribute NovaSDR (or a modified version), you must provide the corresponding source code under GPLv3 terms.
 - **You still own your work**: GPLv3 does not take away your copyright in your original contributions. It sets the *rules for distribution* of the combined work.
 - **Credits and provenance matter**: if NovaSDR includes or derives from upstream work, upstream attribution and license notices must remain intact.
 
@@ -26,12 +26,12 @@ When a project is derived from GPLv3-licensed work, the resulting combined work 
 remain under GPLv3-compatible terms. As a result, this Rust port is distributed under
 GPLv3 as well.
 
-## â€œRewrite with inspirationâ€ â€” how that interacts with GPL
+## "Rewrite with inspiration" - how that interacts with GPL
 
-People often describe ports as â€œrewritten from scratchâ€ while still being guided by an existing project. From a licensing perspective, there are two important cases:
+People often describe ports as "rewritten from scratch" while still being guided by an existing project. From a licensing perspective, there are two important cases:
 
 - **Derivative work (safe assumption when porting)**: if any non-trivial portion of copyrighted expression from a GPLv3 project was copied/adapted (including code, unique tables/data, or other expressive content), the result must be distributed under GPLv3-compatible terms. In that case, **GPLv3 is not optional**.
-- **Independent implementation**: if the implementation is truly independent (no copying of copyrighted expression), it may be possible to license it differently. However, â€œinspirationâ€ can be ambiguous in practice. For NovaSDR, we treat the project as GPLv3 to be conservative and to keep compliance straightforward.
+- **Independent implementation**: if the implementation is truly independent (no copying of copyrighted expression), it may be possible to license it differently. However, "inspiration" can be ambiguous in practice. For NovaSDR, we treat the project as GPLv3 to be conservative and to keep compliance straightforward.
 
 Separately, some things are generally not protected the same way as source code (for example, high-level ideas, interoperability requirements, and many protocol details). But the line is not always obvious, so the repository policy is: **assume GPLv3 applies to the distributed combined work**.
 
@@ -48,7 +48,7 @@ Practical guidance:
 
 ## Project attribution expectations
 
-The GPL requires preserving applicable copyright/license notices. Separately, NovaSDRâ€™s project policy is:
+The GPL requires preserving applicable copyright/license notices. Separately, NovaSDR's project policy is:
 
 - **Do not remove attribution** from `NOTICE` or `docs/THIRD_PARTY.md`.
 - **Use forks and pull requests** when making changes so maintainer and contributor attribution remains visible.
@@ -62,7 +62,7 @@ When you distribute NovaSDR binaries or source (including modified versions):
 - **Include the GPL license text**: `LICENSE`.
 - **Include attribution**: `NOTICE` and `docs/THIRD_PARTY.md`.
 - **Provide Corresponding Source**: the preferred form for making modifications for the version you distribute.
-- **Do not add extra restrictions**: you canâ€™t impose terms that conflict with GPLv3.
+- **Do not add extra restrictions**: you can't impose terms that conflict with GPLv3.
 
 ## Frontend licensing
 
@@ -71,7 +71,7 @@ overall system and must be license-compatible with GPLv3 if shipped together.
 
 When you distribute NovaSDR, ensure you also include:
 
-- the frontendâ€™s license files, and
+- the frontend's license files, and
 - the license information for third-party JavaScript dependencies (npm packages).
 
 ## Bundled generated artifacts

@@ -40,9 +40,12 @@ Frontend command:
 ```
 
 Algorithm (per audio frame):
-- Compute per-bin power \(p_i = |X_i|^2\) over the audio FFT slice.
-- Compute relative variance \(rv = \mathrm{var}(p) / \mathrm{mean}(p)^2\).
-- Compute a bandwidth-independent score \(scaled = (rv - 1)\sqrt{N}\), where \(N\) is the number of bins.
+- Compute per-bin power over the audio FFT slice:
+  - `p_i = |X_i|^2`
+- Compute relative variance:
+  - `rv = var(p) / mean(p)^2`
+- Compute a bandwidth-independent score (where `N` is the number of bins):
+  - `scaled = (rv - 1) * sqrt(N)`
 
 Decision logic (fixed constants):
 - Open immediately if `scaled >= 18`.
