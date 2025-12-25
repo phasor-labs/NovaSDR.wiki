@@ -1,4 +1,4 @@
-# Client protocol
+﻿# Client protocol
 
 NovaSDR serves:
 
@@ -30,7 +30,7 @@ Clients send JSON objects with `cmd`:
 - `demodulation` (`demodulation`)
 - `mute` (`mute`)
 - `agc` (`speed`, optional `attack`, optional `release`)
-- `chat` (`username`, `message`, optional `user_id`, optional reply fields)
+- `chat` (`username`, `message`, optional `user_id`, optional `reply_to_id`, optional `reply_to_username`)
 
 ## `/waterfall` binary frames
 
@@ -47,7 +47,7 @@ CBOR schema (map):
 }
 ```
 
-The frontend decodes Zstd stream → CBOR → `Int8Array`.
+The frontend decodes Zstd stream â†’ CBOR â†’ `Int8Array`.
 
 ## `/audio` binary frames
 

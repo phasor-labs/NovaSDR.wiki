@@ -1,4 +1,4 @@
-# Building (Rust backend)
+﻿# Building (Rust backend)
 
 ## Prereqs
 
@@ -11,7 +11,7 @@
 ## Repository checkout
 
 ```bash
-git clone --recurse-submodules https://github.com/Steven9101/novasdr-develop.git
+git clone https://github.com/Steven9101/novasdr-develop.git
 cd novasdr-develop
 ```
 

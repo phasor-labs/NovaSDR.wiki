@@ -1,4 +1,4 @@
-# Configuration
+﻿# Configuration
 
 NovaSDR reads a single TOML file (default: `config.toml`).
 
@@ -67,11 +67,11 @@ modulation = "USB"
 Some runtime values are derived from the configuration:
 
 - `fft_result_size`:
-  - `signal = "iq"` → `fft_size`
-  - `signal = "real"` → `fft_size/2`
+  - `signal = "iq"` â†’ `fft_size`
+  - `signal = "real"` â†’ `fft_size/2`
 - `basefreq`:
-  - `signal = "iq"` → `input.frequency - input.sps/2`
-  - `signal = "real"` → `input.frequency`
+  - `signal = "iq"` â†’ `input.frequency - input.sps/2`
+  - `signal = "real"` â†’ `input.frequency`
 - `audio_max_fft_size`:
   - `ceil(audio_sps * fft_size / sps / 4) * 4`
 
@@ -79,7 +79,7 @@ The server clamps the default audio window (`input.defaults`) to fit into `audio
 
 ## Input sample formats
 
-`input.driver.format` defines how stdin bytes are converted to `f32`:
+`input.driver.format` defines how input bytes are converted to `f32`:
 
 - `u8`, `s8`
 - `u16`, `s16`
@@ -88,12 +88,89 @@ The server clamps the default audio window (`input.defaults`) to fit into `audio
 
 Match this to whatever tool you pipe into NovaSDR.
 
+## Input sources
+
+NovaSDR supports multiple sample sources. Select the source via `input.driver.name`.
+
+### `stdin`
+
+This is the default mode and expects raw sample bytes on standard input.
+
+Example:
+
+- `rtl_sdr -g 48 -f 100900000 -s 2048000 - | ./target/release/novasdr-server -c config.toml`
+
+### `rtl_tcp`
+
+Connects to an `rtl_tcp` server and reads 8-bit unsigned IQ (`u8`) samples over TCP.
+
+Requirements:
+
+- `input.signal = "iq"`
+- `input.driver.format = "u8"`
+- `input.driver.name = "rtl_tcp"`
+
+Example snippet:
+
+```toml
+[input.driver]
+name = "rtl_tcp"
+format = "u8"
+
+[input.rtl_tcp]
+host = "127.0.0.1"
+port = 1234
+apply_settings = true
+```
+
+When `input.rtl_tcp.apply_settings = true`, NovaSDR configures the remote server using:
+
+- `input.sps` (sample rate)
+- `input.frequency` (center frequency)
+
 <details>
 <summary><strong>Choosing a sensible FFT size</strong></summary>
 
-- Larger `fft_size` increases frequency resolution but costs CPU and memory.
-- Smaller `fft_size` reduces CPU but makes tuning and demodulation less selective.
+The FFT size determines frequency resolution and processing load. **At high sample rates, the FFT must complete before the next frame arrives, or you'll get input underruns.**
 
-If you are unsure, start with `131072` at `sps` up to a few MSPS, then tune based on CPU usage.
+**Processing time budget:**
+
+```
+time_per_frame = (fft_size / 2) / sample_rate
+```
+
+**Guidelines:**
+
+- **Target frame rate:** 20-50 fps is ideal for smooth operation
+- **Frequency resolution:** `sample_rate / fft_size` Hz per bin
+- **Processing headroom:** Larger FFT needs more time; ensure frame budget is adequate
+
+**Recommended FFT sizes:**
+
+| Sample Rate | Recommended `fft_size` | Frame Rate | Frequency Resolution |
+|-------------|------------------------|------------|---------------------|
+| 0-3 MHz     | 131,072               | 20-45 fps  | 15-23 Hz/bin        |
+| 3-10 MHz    | 131,072 - 262,144     | 20-75 fps  | 11-76 Hz/bin        |
+| 10-30 MHz   | 262,144 - 524,288     | 20-55 fps  | 19-114 Hz/bin       |
+| 30-100 MHz  | 524,288 - 1,048,576   | 25-95 fps  | 29-190 Hz/bin       |
+
+**Example calculations:**
+
+At 20 MHz with `fft_size = 131072`:
+- Frame rate = 20,000,000 / (131,072 / 2) â‰ˆ 305 fps
+- Processing budget = ~3.3 ms per frame âš ï¸ **Too fast! Underruns likely**
+
+At 20 MHz with `fft_size = 524288`:
+- Frame rate = 20,000,000 / (524,288 / 2) â‰ˆ 76 fps
+- Processing budget = ~13 ms per frame âœ“ **Good**
+
+**Performance tips:**
+
+1. Start with smaller FFT and increase if you need better frequency resolution
+2. Use `accelerator = "clfft"` (GPU) for high sample rates (requires `--features clfft`)
+3. Monitor logs for "waterfall frame skip" - shows actual frame rate
+4. See [TROUBLESHOOTING.md](TROUBLESHOOTING.md#input-underruns-at-high-sample-rates) for detailed tuning
+
+If you are unsure, start with `131072` at `sps` up to 3 MSPS, then tune based on CPU usage and logs.
 
 </details>

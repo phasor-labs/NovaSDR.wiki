@@ -1,4 +1,4 @@
-# Waterfall Pipeline
+﻿# Waterfall Pipeline
 
 ## Overview
 
@@ -7,6 +7,13 @@ Waterfall data is generated in the FFT stage and sent as:
 1) CBOR packet (metadata + `i8` intensity slice)  
 2) Zstandard stream compression (`flush` per message)  
 3) WebSocket binary frame
+
+## Rendering (frontend)
+
+The React frontend (`frontend/src/components/waterfall/WaterfallView.tsx`) renders the waterfall:
+
+- Newest row is drawn at the bottom and the image scrolls upward.
+- The frequency scale (band plan + ticks) and passband tuner bar are rendered below the waterfall.
 
 ## Packet format
 

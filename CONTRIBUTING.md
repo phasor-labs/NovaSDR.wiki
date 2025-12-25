@@ -1,4 +1,4 @@
-# Contributing
+﻿# Contributing
 
 NovaSDR uses a simple two-branch model.
 
@@ -9,10 +9,15 @@ NovaSDR uses a simple two-branch model.
 
 ## Development flow
 
-1. Branch from `develop` (feature branch).
-2. Open a PR into `develop` for review.
-3. Merge into `develop` after CI passes.
-4. When a release is ready, open a PR from `develop` into `main`.
+1. Fork this repository on GitHub.
+2. Branch from `develop` in your fork (feature branch).
+3. Open a PR from your fork into `develop` for review.
+4. Merge into `develop` after CI passes.
+5. When a release is ready, open a PR from `develop` into `main`.
+
+> [!IMPORTANT]
+> If you want to make changes, **do not create a separate â€œnewâ€ repository**.
+> Please **fork** and open a PR so maintainers and upstream attribution remain visible.
 
 ## CI behavior
 

@@ -1,4 +1,4 @@
-# NovaSDR Documentation
+﻿# NovaSDR Documentation
 
 <h1 align="center">NovaSDR</h1>
 
@@ -34,6 +34,10 @@ NovaSDR is a WebSDR server that streams waterfall/spectrum data and demodulated 
 # RTL-SDR
 rtl_sdr -g 48 -f 100900000 -s 2048000 - | ./target/release/novasdr-server -c config.toml
 
+# RTL-SDR (rtl_tcp)
+rtl_tcp -a 127.0.0.1 -p 1234
+./target/release/novasdr-server -c config.example.rtl_tcp.toml
+
 # HackRF
 hackrf_transfer -r - -f 100900000 -s 8000000 | ./target/release/novasdr-server -c config.example.hackrf.toml
 
@@ -49,10 +53,13 @@ rx_sdr -d driver=sdrplay -f 7100000 -s 2000000 - | ./target/release/novasdr-serv
 - How configuration maps to runtime behavior: [Configuration](CONFIG)
 - All configuration keys: [Configuration Reference](CONFIG_REFERENCE)
 - Wire contract between UI and backend: [Protocol](PROTOCOL)
+- Chat UI behavior (username, tokens, URL params): [Chat](CHAT)
 - How the backend is structured: [Architecture](ARCHITECTURE)
 - Signal processing details: [DSP](DSP), [Audio](AUDIO), [Waterfall](WATERFALL)
 - Deployment guidance: [Operations](OPERATIONS)
 - Known issues and fixes: [Troubleshooting](TROUBLESHOOTING)
+- Licensing and attribution: [Licensing](LICENSING), [Third-party](THIRD_PARTY)
+- Contributing (fork-first): [Contributing](CONTRIBUTING)
 
 ## System overview
 

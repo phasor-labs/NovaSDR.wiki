@@ -1,4 +1,4 @@
-# Audio Pipeline
+﻿# Audio Pipeline
 
 Audio is derived from slices of the FFT spectrum and streamed to browsers.
 
@@ -11,8 +11,8 @@ graph LR
   C --> D[Overlap add 50 percent]
   D --> E[DC removal]
   E --> F[AGC]
-  F --> G[Quantize i8]
-  G --> H[FLAC encode 8 bit]
+  F --> G[Quantize i16]
+  G --> H[FLAC encode 16 bit]
   H --> I[CBOR packet]
   I --> J[audio websocket frames]
 ```
@@ -26,8 +26,30 @@ The server accepts demodulation changes from the frontend:
 ```
 
 Supported mode strings:
-- `USB`, `LSB`, `AM`, `FM`, `SAM` (SAM currently behaves like AM unless a PLL is implemented)
+- `USB`, `LSB`, `AM`, `FM`, `SAM`
 
+## Squelch (auto, frequency-domain)
+
+The WebSDR squelch is implemented server-side and operates on the current audio window in the frequency domain.
+It does not use a user-set signal-level threshold.
+
+Frontend command:
+
+```json
+{ "cmd": "squelch", "enabled": true }
+```
+
+Algorithm (per audio frame):
+- Compute per-bin power \(p_i = |X_i|^2\) over the audio FFT slice.
+- Compute relative variance \(rv = \mathrm{var}(p) / \mathrm{mean}(p)^2\).
+- Compute a bandwidth-independent score \(scaled = (rv - 1)\sqrt{N}\), where \(N\) is the number of bins.
+
+Decision logic (fixed constants):
+- Open immediately if `scaled >= 18`.
+- Open if `scaled >= 5` for 3 consecutive frames.
+- When open, close only after `scaled < 2` for 10 consecutive frames (hysteresis).
+
+When squelch is enabled and closed, the server does not emit audio packets.
 ## Output format (frontend contract)
 
 The frontend uses a persistent decoder instance and expects to receive chunks of a FLAC stream.
@@ -47,13 +69,13 @@ Each WebSocket binary frame is CBOR encoding of:
 
 See: `crates/novasdr-core/src/protocol.rs` (`AudioPacket`)
 
-## 8-bit FLAC
+## 16-bit FLAC
 
-For bandwidth and compatibility with the existing frontend decoder, the backend produces 8‑bit mono FLAC.
+For bandwidth and compatibility with the existing frontend decoder, the backend produces 16â€‘bit mono FLAC.
 
 - DSP produces `f32` audio samples.
-- Samples are quantized to signed 8-bit centered PCM (`[-128, 127]`).
-- The FLAC encoder is configured for `bits_per_sample = 8`.
+- Samples are quantized to signed 16-bit centered PCM.
+- The FLAC encoder is configured for `bits_per_sample = 16`.
 
 Implementation:
 - Quantizer: `crates/novasdr-core/src/dsp/demod.rs`
@@ -71,4 +93,4 @@ audio_max_fft_size = ceil(audio_sps * fft_size / sps / 4) * 4
 
 The runtime clamps default `(l,r)` to this maximum to guarantee audio starts even for wideband defaults.
 
-Note: `audio_max_fft_size` is not required to be a power-of-two (the legacy backend uses FFTW which supports arbitrary sizes). The Rust port uses `rustfft` for the inverse transform, which also supports non-power-of-two sizes.
+Note: `audio_max_fft_size` is not required to be a power-of-two (FFTW supports arbitrary sizes). The Rust implementation uses `rustfft` for the inverse transform, which also supports non-power-of-two sizes.
