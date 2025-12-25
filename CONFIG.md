@@ -131,7 +131,7 @@ When `input.rtl_tcp.apply_settings = true`, NovaSDR configures the remote server
 <details>
 <summary><strong>Choosing a sensible FFT size</strong></summary>
 
-The FFT size determines frequency resolution and processing load. **At high sample rates, the FFT must complete before the next frame arrives, or you'll get input underruns.**
+The FFT size determines frequency resolution and processing load. At high sample rates, the FFT must complete before the next frame arrives.
 
 **Processing time budget:**
 
@@ -141,35 +141,36 @@ time_per_frame = (fft_size / 2) / sample_rate
 
 **Guidelines:**
 
-- **Target frame rate:** 20-50 fps is ideal for smooth operation
+- **Target frame rate:** 20â€“60 fps is a good practical range
 - **Frequency resolution:** `sample_rate / fft_size` Hz per bin
 - **Processing headroom:** Larger FFT needs more time; ensure frame budget is adequate
 
 **Recommended FFT sizes:**
 
-| Sample Rate | Recommended `fft_size` | Frame Rate | Frequency Resolution |
+| Sample Rate | Recommended `fft_size` | Typical frame rate | Frequency resolution |
 |-------------|------------------------|------------|---------------------|
 | 0-3 MHz     | 131,072               | 20-45 fps  | 15-23 Hz/bin        |
 | 3-10 MHz    | 131,072 - 262,144     | 20-75 fps  | 11-76 Hz/bin        |
-| 10-30 MHz   | 262,144 - 524,288     | 20-55 fps  | 19-114 Hz/bin       |
+| 10-30 MHz   | 524,288 - 1,048,576   | 20-60 fps  | 10-57 Hz/bin        |
 | 30-100 MHz  | 524,288 - 1,048,576   | 25-95 fps  | 29-190 Hz/bin       |
 
-**Example calculations:**
+**Example calculations (20 MSPS):**
 
-At 20 MHz with `fft_size = 131072`:
-- Frame rate = 20,000,000 / (131,072 / 2) â‰ˆ 305 fps
-- Processing budget = ~3.3 ms per frame âš ï¸ **Too fast! Underruns likely**
+- With `fft_size = 524288`:
+  - Frame rate â‰ˆ \(20,000,000 / (524,288 / 2)\) â‰ˆ 76 fps
+  - Time budget â‰ˆ 13 ms per frame
+- With `fft_size = 1048576`:
+  - Frame rate â‰ˆ \(20,000,000 / (1,048,576 / 2)\) â‰ˆ 38 fps
+  - Time budget â‰ˆ 26 ms per frame
 
-At 20 MHz with `fft_size = 524288`:
-- Frame rate = 20,000,000 / (524,288 / 2) â‰ˆ 76 fps
-- Processing budget = ~13 ms per frame âœ“ **Good**
+In practice, for 10â€“30 MSPS, `fft_size` in the **500kâ€“1M** range is a common sweet spot. For example, an Intel HD 530-class machine can run this range with headroom (observed ~60% utilization in typical configurations).
 
 **Performance tips:**
 
-1. Start with smaller FFT and increase if you need better frequency resolution
-2. Use `accelerator = "clfft"` (GPU) for high sample rates (requires `--features clfft`)
-3. Monitor logs for "waterfall frame skip" - shows actual frame rate
-4. See [TROUBLESHOOTING.md](TROUBLESHOOTING.md#input-underruns-at-high-sample-rates) for detailed tuning
+1. Start with a larger FFT at high sample rates (10â€“30 MSPS: 500kâ€“1M), then adjust based on CPU/GPU load.
+2. Use `accelerator = "clfft"` (GPU) for high sample rates (requires `--features clfft`).
+3. Monitor logs for `waterfall frame skip` to see how much work is being throttled under load.
+4. See [TROUBLESHOOTING.md](TROUBLESHOOTING) for tuning guidance.
 
 If you are unsure, start with `131072` at `sps` up to 3 MSPS, then tune based on CPU usage and logs.
 

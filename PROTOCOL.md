@@ -47,7 +47,7 @@ CBOR schema (map):
 }
 ```
 
-The frontend decodes Zstd stream â†’ CBOR â†’ `Int8Array`.
+The frontend decodes: Zstd stream â†’ CBOR â†’ `Int8Array`.
 
 ## `/audio` binary frames
 
