@@ -1,4 +1,4 @@
-﻿# Third-party software and attribution
+# Third-party software and attribution
 
 This repository includes third-party software and derived work. This document exists to:
 

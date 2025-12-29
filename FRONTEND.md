@@ -1,4 +1,4 @@
-﻿# Frontend Integration
+# Frontend Integration
 
 The UI expects the WebSocket and packet formats described in `PROTOCOL.md`.
 

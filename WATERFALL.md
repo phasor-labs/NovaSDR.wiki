@@ -1,4 +1,4 @@
-﻿# Waterfall Pipeline
+# Waterfall Pipeline
 
 ## Overview
 

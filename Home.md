@@ -1,4 +1,4 @@
-﻿# NovaSDR Documentation
+# NovaSDR Documentation
 
 <h1 align="center">NovaSDR</h1>
 
@@ -18,12 +18,13 @@ NovaSDR is a WebSDR server that streams waterfall/spectrum data and demodulated 
 
 ## Quick start (typical workflow)
 
-1. Build backend: `cargo build -p novasdr-server --release`
+1. Build backend (recommended): `cargo build -p novasdr-server --release --features soapysdr` (omit `--features soapysdr` for stdin-only mode)
 2. Build frontend: `cd frontend && npm install && npm run build`
-3. Pick a config: `cp config.example.rtlsdr.toml config.toml`
-4. Run with samples on stdin:
+3. Configure (recommended): `./target/release/novasdr-server setup -c config.json -r receivers.json`
+4. Run:
 
-   - RTL-SDR: `rtl_sdr -g 48 -f 100900000 -s 2048000 - | ./target/release/novasdr-server -c config.toml`
+   - Recommended (SoapySDR): `./target/release/novasdr-server -c config.json -r receivers.json`
+   - stdin example (RTL-SDR): `rtl_sdr -g 48 -f 100900000 -s 2048000 - | ./target/release/novasdr-server -c config.json -r receivers.json`
 
 5. Open: `http://localhost:9002`
 
@@ -31,35 +32,32 @@ NovaSDR is a WebSDR server that streams waterfall/spectrum data and demodulated 
 <summary><strong>Example device commands</strong></summary>
 
 ```bash
-# RTL-SDR
-rtl_sdr -g 48 -f 100900000 -s 2048000 - | ./target/release/novasdr-server -c config.toml
+# SoapySDR (recommended):
+# - build with `--features soapysdr`
+# - run `novasdr-server setup` to scan devices and generate receivers
 
-# RTL-SDR (rtl_tcp)
-rtl_tcp -a 127.0.0.1 -p 1234
-./target/release/novasdr-server -c config.example.rtl_tcp.toml
+# RTL-SDR
+rtl_sdr -g 48 -f 100900000 -s 2048000 - | ./target/release/novasdr-server -c config.json -r receivers.json
 
 # HackRF
-hackrf_transfer -r - -f 100900000 -s 8000000 | ./target/release/novasdr-server -c config.example.hackrf.toml
-
-# SDRplay (SoapySDR)
-rx_sdr -d driver=sdrplay -f 7100000 -s 2000000 - | ./target/release/novasdr-server -c config-rsp1a.toml
+hackrf_transfer -r - -f 100900000 -s 8000000 | ./target/release/novasdr-server -c config.json -r receivers.json
 ```
 
 </details>
 
 ## What to read next
 
-- Installation and runtime prerequisites: [Building](BUILDING)
-- How configuration maps to runtime behavior: [Configuration](CONFIG)
-- All configuration keys: [Configuration Reference](CONFIG_REFERENCE)
-- Wire contract between UI and backend: [Protocol](PROTOCOL)
-- Chat UI behavior (username, tokens, URL params): [Chat](CHAT)
-- How the backend is structured: [Architecture](ARCHITECTURE)
-- Signal processing details: [DSP](DSP), [Audio](AUDIO), [Waterfall](WATERFALL)
-- Deployment guidance: [Operations](OPERATIONS)
-- Known issues and fixes: [Troubleshooting](TROUBLESHOOTING)
-- Licensing and attribution: [Licensing](LICENSING), [Third-party](THIRD_PARTY)
-- Contributing (fork-first): [Contributing](CONTRIBUTING)
+- Installation and runtime prerequisites: [Building](\BUILDING)
+- How configuration maps to runtime behavior: [Configuration](\CONFIG)
+- All configuration keys: [Configuration Reference](\CONFIG_REFERENCE)
+- Wire contract between UI and backend: [Protocol](\PROTOCOL)
+- Chat UI behavior (username, tokens, URL params): [Chat](\CHAT)
+- How the backend is structured: [Architecture](\ARCHITECTURE)
+- Signal processing details: [DSP](\DSP), [Audio](\AUDIO), [Waterfall](\WATERFALL)
+- Deployment guidance: [Operations](\OPERATIONS)
+- Known issues and fixes: [Troubleshooting](\TROUBLESHOOTING)
+- Licensing and attribution: [Licensing](\LICENSING), [Third-party](\THIRD_PARTY)
+- Contributing (fork-first): [Contributing](\CONTRIBUTING)
 
 ## System overview
 
@@ -84,4 +82,5 @@ sequenceDiagram
 
 The repository `docs/` directory is synced into the GitHub wiki using:
 
-`tools/publish_wiki.sh Steven9101/novasdr-develop`
+- Linux/macOS: `tools/publish_wiki.sh Steven9101/novasdr-develop`
+- Windows (PowerShell): `powershell -ExecutionPolicy Bypass -File tools/publish_wiki.ps1 -RepoSlug Steven9101/novasdr-develop`

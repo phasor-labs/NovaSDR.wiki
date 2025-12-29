@@ -1,8 +1,18 @@
-﻿# Configuration Reference
+# Configuration Reference
 
-This document enumerates the configuration keys consumed by the Rust backend.
+NovaSDR uses **two JSON files**:
 
-## `[server]`
+- `config.json`: global server/WebSDR settings
+- `receivers.json`: receiver-specific DSP + input settings
+
+NovaSDR also optionally reads additional JSON files from the **same directory as `config.json`**:
+
+- `markers.json`: static frequency markers shown in the UI
+- `bands.json`: band plan overlays and "jump to band" entries
+
+## `config.json`
+
+### `server`
 
 | Key | Type | Default | Notes |
 |---|---:|---:|---|
@@ -12,7 +22,7 @@ This document enumerates the configuration keys consumed by the Rust backend.
 | `otherusers` | int | `1` | Enables "other users" overlays (`/events` `signal_changes`) |
 | `threads` | int | `1` | Currently reserved (Tokio runtime handles concurrency) |
 
-## `[websdr]`
+### `websdr`
 
 | Key | Type | Default | Notes |
 |---|---:|---:|---|
@@ -27,7 +37,7 @@ This document enumerates the configuration keys consumed by the Rust backend.
 | `callsign_lookup_url` | string | `"https://www.qrz.com/db/"` | UI link |
 | `chat_enabled` | bool | `true` | Enables chat in UI |
 
-## `[limits]`
+### `limits`
 
 Enforced at WebSocket connection time. When the limit is reached, new connections are rejected with HTTP `429`.
 
@@ -37,7 +47,29 @@ Enforced at WebSocket connection time. When the limit is reached, new connection
 | `waterfall` | int | `1000` |
 | `events` | int | `1000` |
 
-## `[input]`
+### `active_receiver_id`
+
+| Key | Type | Default | Notes |
+|---|---:|---:|---|
+| `active_receiver_id` | string | (required if multiple receivers) | Selects a receiver by `id` from `receivers.json` |
+
+## `receivers.json`
+
+Top-level:
+
+| Key | Type | Notes |
+|---|---:|---|
+| `receivers` | array | One or more receivers |
+
+Each entry in `receivers[]`:
+
+| Key | Type | Notes |
+|---|---:|---|
+| `id` | string | Unique identifier (must match `active_receiver_id`) |
+| `name` | string | Display name (defaults to `id` if empty) |
+| `input` | object | Receiver DSP + input settings |
+
+### `receivers[].input`
 
 | Key | Type | Required | Notes |
 |---|---:|---:|---|
@@ -45,45 +77,65 @@ Enforced at WebSocket connection time. When the limit is reached, new connection
 | `frequency` | int | yes | Center frequency (Hz) |
 | `signal` | `"iq"` \| `"real"` | yes | Determines FFT layout |
 | `fft_size` | int | no | Must be power-of-two for the FFT engine |
+| `fft_threads` | int | no | FFT thread count (currently advisory) |
 | `brightness_offset` | int | no | Waterfall visual offset |
 | `audio_sps` | int | no | Target audio rate; used to derive `audio_max_fft_size` |
 | `waterfall_size` | int | no | Target waterfall width at client; drives downsample level selection |
 | `waterfall_compression` | `"zstd"` | no | Only `zstd` supported |
 | `audio_compression` | `"flac"` | no | Only `flac` supported |
-| `accelerator` | `"none"` \| `"clfft"` | no | `clfft` is optional and requires building with `--features clfft` + a working OpenCL + clFFT install |
+| `accelerator` | `"none"` \| `"clfft"` | no | `clfft` requires building with `--features clfft` |
 | `smeter_offset` | int | no | UI-only offset |
 
-### `[input.driver]`
+### `receivers[].input.driver`
 
-| Key | Type | Required | Notes |
-|---|---:|---:|---|
-| `name` | string | yes | `"stdin"` or `"rtl_tcp"` |
-| `format` | string | yes | `u8`, `s8`, `u16`, `s16`, `cs16`, `f32`, `cf32`, `f64` |
+This is a tagged union with a `kind` discriminator:
 
-When `input.driver.name = "rtl_tcp"`:
+- `{"kind": "stdin", "format": "u8"}`
+- `{"kind": "soapysdr", "device": "...", "format": "cs16", "channel": 0, "antenna": "RX"}`
 
-- `input.signal` must be `"iq"`
-- `input.driver.format` must be `"u8"`
+Constraints:
 
-### `[input.rtl_tcp]`
+- Only one receiver may use `{"kind": "stdin", ...}`.
 
-Used when `input.driver.name = "rtl_tcp"`.
+Supported `format` values: `u8`, `s8`, `u16`, `s16`, `cs16`, `f32`, `cf32`, `f64`.
 
-| Key | Type | Default | Notes |
-|---|---:|---:|---|
-| `host` | string | `"127.0.0.1"` | `rtl_tcp` hostname/IP |
-| `port` | int | `1234` | `rtl_tcp` port |
-| `apply_settings` | bool | `true` | If true, sends sample rate + frequency (and any optional knobs below) to the server |
-| `gain_tenths_db` | int | unset | If set, forces manual gain mode and sends gain in 0.1 dB units (e.g. `480` = 48.0 dB) |
-| `ppm` | int | unset | Sends PPM correction (can be negative) |
-| `agc` | bool | unset | Enables/disables tuner AGC |
-| `bias_tee` | bool | unset | Enables/disables bias tee (if supported by the device/server build) |
+#### SoapySDR driver options
 
-### `[input.defaults]`
+Extra keys supported for `{"kind":"soapysdr", ...}`:
 
-| Key | Type | Required | Notes |
-|---|---:|---:|---|
-| `frequency` | int | no | `-1` means "center" |
-| `modulation` | string | no | `USB`, `LSB`, `AM`, `SAM`, `FM`, `WBFM` |
+| Key | Type | Notes |
+|---|---:|---|
+| `agc` | bool | When set, forces SoapySDR RX gain mode on/off (device must support it) |
+| `gain` | number | Sets overall RX gain in dB |
+| `gains` | object | Per-gain-element dB values (keys must match `Device::list_gains`) |
+| `settings` | object | Raw SoapySDR device settings (written via `write_setting`) |
+
+### `receivers[].input.defaults`
+
+| Key | Type | Notes |
+|---|---:|---|
+| `frequency` | int | `-1` means "center" |
+| `modulation` | string | `USB`, `LSB`, `AM`, `SAM`, `FM`, `WBFM` |
 
 The backend clamps the derived default `(l,r)` audio window to `audio_max_fft_size` so `/audio` always starts.
+
+## `bands.json`
+
+This file is optional. When present, the UI uses it for band overlays and the band jump menu.
+
+Supported shapes:
+
+- Array: `[{ "name": "...", "startHz": 0, "endHz": 0, "color": "rgba(...)" }]`
+- Object wrapper: `{ "bands": [ ... ] }`
+
+Only `name`, `startHz`, and `endHz` are required. `color` is optional.
+
+## `markers.json`
+
+This file is optional. When present, the UI shows markers in the waterfall scale.
+
+The supported schema is documented in the UI code (it accepts multiple key aliases), but the most direct form is:
+
+```json
+{ "markers": [{ "frequency": 7074000, "name": "FT8", "mode": "USB" }] }
+```

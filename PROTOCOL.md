@@ -1,12 +1,13 @@
-﻿# Client protocol
+# Client protocol
 
 NovaSDR serves:
 
 - HTTP static UI from `server.html_root`
 - `GET /server-info.json` (JSON)
+- `GET /receivers.json` (JSON; list of configured receivers)
 - WebSockets:
-  - `/waterfall` (text JSON settings once, then binary zstd+CBOR packets)
-  - `/audio` (text JSON settings once, then binary CBOR packets with FLAC payloads)
+  - `/waterfall` (text JSON settings, then binary zstd+CBOR packets)
+  - `/audio` (text JSON settings, then binary CBOR packets with FLAC payloads)
   - `/events` (text JSON, periodic updates)
   - `/chat` (text JSON)
 
@@ -21,11 +22,12 @@ On `/audio` and `/waterfall`, the first WebSocket message is a JSON object conta
 - `overlap`, `fft_overlap` (both `fft_size/2` for the 50 percent overlap model)
 - `markers` (stringified JSON; optional file `markers.json`)
 
-The frontend expects this message before any binary frames.
+This settings message may be sent again later (for example after a receiver switch via `cmd = "receiver"`). The frontend expects a settings message before any subsequent binary stream restart.
 
 ## WebSocket commands (JSON)
 
 Clients send JSON objects with `cmd`:
+- `receiver` (`receiver_id`)
 - `window` (`l`, `r`, optional `m`, optional `level`)
 - `demodulation` (`demodulation`)
 - `mute` (`mute`)

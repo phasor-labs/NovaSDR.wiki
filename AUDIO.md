@@ -1,4 +1,4 @@
-﻿# Audio Pipeline
+# Audio Pipeline
 
 Audio is derived from slices of the FFT spectrum and streamed to browsers.
 

@@ -1,4 +1,4 @@
-﻿# Licensing
+# Licensing
 
 ## Project license
 

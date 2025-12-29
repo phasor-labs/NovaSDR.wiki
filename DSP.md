@@ -1,4 +1,4 @@
-﻿# DSP Pipeline
+# DSP Pipeline
 
 This document describes the runtime DSP path in the Rust backend:
 stdin to sample conversion to overlapped FFT to spectrum distribution to audio and waterfall fan-out.

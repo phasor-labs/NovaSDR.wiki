@@ -1,4 +1,4 @@
-﻿# Architecture (Rust backend)
+# Architecture (Rust backend)
 
 ## Components
 

@@ -1,4 +1,4 @@
-﻿# Operations
+# Operations
 
 ## Running behind a reverse proxy
 

@@ -1,4 +1,4 @@
-﻿# Contributing
+# Contributing
 
 NovaSDR uses a simple two-branch model.
 

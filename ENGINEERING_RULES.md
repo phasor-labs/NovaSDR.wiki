@@ -1,4 +1,4 @@
-﻿# Engineering Rules
+# Engineering Rules
 
 This document defines the engineering standards for NovaSDR.
 

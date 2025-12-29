@@ -1,4 +1,4 @@
-﻿# Building (Rust backend)
+# Building (Rust backend)
 
 ## Prereqs
 
@@ -45,6 +45,27 @@ Select platform/device (optional):
 
 </details>
 
+<details>
+<summary><strong>Optional: SoapySDR input (feature-gated)</strong></summary>
+
+NovaSDR can optionally capture samples directly from SoapySDR devices when built with the `soapysdr` feature.
+
+Build:
+
+```bash
+cargo build -p novasdr-server --release --features soapysdr
+```
+
+Notes:
+
+- Requires the SoapySDR library installed on the system.
+- Requires a SoapySDR device module for your SDR (e.g. `SoapyRTLSDR` for RTL-SDR).
+- Requires `pkg-config` (and a `SoapySDR.pc`) so the build can find headers/libs.
+- Requires `libclang` (bindgen runs at build time). On Ubuntu/Debian this is typically `clang` + `libclang-dev`.
+- This feature is intended primarily for Linux; Windows support depends on your SoapySDR install/toolchain.
+
+</details>
+
 ## Frontend
 
 ```bash
@@ -56,10 +77,18 @@ cd ..
 
 ## Run
 
-NovaSDR reads raw samples from stdin.
+NovaSDR reads raw samples from stdin by default. When built with `--features soapysdr`, it can also capture directly from SoapySDR devices (configure `receivers[].input.driver.kind = "soapysdr"` or run `novasdr-server setup`).
+
+Recommended (SoapySDR):
 
 ```bash
-rtl_sdr -g 48 -f 100900000 -s 2048000 - | ./target/release/novasdr-server -c config.toml
+./target/release/novasdr-server -c config.json -r receivers.json
+```
+
+stdin example (RTL-SDR):
+
+```bash
+rtl_sdr -g 48 -f 100900000 -s 2048000 - | ./target/release/novasdr-server -c config.json -r receivers.json
 ```
 
 <details>
@@ -72,6 +101,6 @@ rtl_sdr -g 48 -f 100900000 -s 2048000 - | ./target/release/novasdr-server -c con
 
 ### WebSockets do not connect behind a reverse proxy
 
-See [Operations](OPERATIONS) for the required proxy headers.
+See [Operations](\OPERATIONS) for the required proxy headers.
 
 </details>
