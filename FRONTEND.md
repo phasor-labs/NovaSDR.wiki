@@ -17,6 +17,12 @@ The receiver UI is built around a fixed desktop layout (no page scrolling):
 
 Dialogs and menus are animated with Framer Motion to keep transitions subtle and consistent.
 
+## Optional background image
+
+If the server serves `/background.jpg` or `/background.png`, the UI uses it as a background underlay (blurred and tinted for readability).
+
+To enable it, place a file named `background.jpg` or `background.png` in the frontend static root so it is reachable at that URL (for example `frontend/public/background.jpg` before building, or alongside the built `index.html` in `server.html_root`).
+
 ## VFO A/B
 
 The UI maintains two independent VFOs (A and B) and can switch between them:
@@ -57,6 +63,7 @@ On first connect, the UI reads `defaults.modulation` from the settings JSON and 
 UI sends `cmd: "window"` to both `/audio` and `/waterfall`.
 
 For `/audio`, `m` (center bin) is required to compute the demodulation mapping.
+For SSB, the UI may use a one-sided window (USB `+300..+3000 Hz` / LSB `-3000..-300 Hz` relative to the tuned `m`).
 
 ## Audio decoding
 
@@ -80,3 +87,21 @@ Persisted:
 
 Not persisted:
 - runtime audio controls like `mute`, `squelch`, `nr`, `nb`, `an`, or volume
+
+## URL parameters
+
+The UI supports a small set of URL parameters for sharing and opening a tuned view.
+
+Supported query parameters:
+- `frequency`: Center frequency (accepts Hz, kHz, or MHz; see `frontend/src/lib/parseFrequency.ts`).
+- `modulation`: One of `USB`, `LSB`, `CW`, `AM`, `SAM`, `FM`, `FMC`, `WBFM`.
+- `mode`: Alias for `modulation` (backwards compatibility).
+- `rx`: Receiver id (matches the ids returned by `/receivers`).
+
+On initial page load:
+- If `rx` is present and valid, the UI selects that receiver.
+- If `frequency` is present without `rx`, the UI selects the best-matching receiver for that frequency.
+- If `frequency`/`modulation` are present, the UI applies them as an explicit initial tune and does not apply server defaults for frequency/mode for that session.
+
+Receiver switching note:
+- The server may emit an initial settings payload for a default receiver before applying a requested receiver change; the UI ignores settings payloads whose `receiver_id` does not match the selected receiver.

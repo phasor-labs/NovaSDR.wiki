@@ -12,19 +12,17 @@
 
 NovaSDR is a WebSDR server that streams waterfall/spectrum data and demodulated audio to a browser UI.
 
-> [!NOTE]
-> The GitHub wiki is the main entrypoint:
-> `https://github.com/Steven9101/novasdr-develop/wiki`
+The `docs/` directory is the canonical documentation and is synced into the GitHub wiki for publishing.
 
 ## Quick start (typical workflow)
 
-1. Build backend (recommended): `cargo build -p novasdr-server --release --features soapysdr` (omit `--features soapysdr` for stdin-only mode)
+1. Build backend (recommended): `cargo build -p novasdr-server --release --features "soapysdr,clfft"` (omit `soapysdr` for stdin-only mode; omit `clfft` for CPU-only)
 2. Build frontend: `cd frontend && npm install && npm run build`
-3. Configure (recommended): `./target/release/novasdr-server setup -c config.json -r receivers.json`
+3. Configure (recommended): `./target/release/novasdr-server setup -c config/config.json -r config/receivers.json`
 4. Run:
 
-   - Recommended (SoapySDR): `./target/release/novasdr-server -c config.json -r receivers.json`
-   - stdin example (RTL-SDR): `rtl_sdr -g 48 -f 100900000 -s 2048000 - | ./target/release/novasdr-server -c config.json -r receivers.json`
+   - Recommended (SoapySDR): `./target/release/novasdr-server -c config/config.json -r config/receivers.json`
+   - stdin example (RTL-SDR): `rtl_sdr -g 48 -f 100900000 -s 2048000 - | ./target/release/novasdr-server -c config/config.json -r config/receivers.json`
 
 5. Open: `http://localhost:9002`
 
@@ -33,14 +31,14 @@ NovaSDR is a WebSDR server that streams waterfall/spectrum data and demodulated 
 
 ```bash
 # SoapySDR (recommended):
-# - build with `--features soapysdr`
+# - build with `--features "soapysdr,clfft"` (or omit `clfft` for CPU-only)
 # - run `novasdr-server setup` to scan devices and generate receivers
 
 # RTL-SDR
-rtl_sdr -g 48 -f 100900000 -s 2048000 - | ./target/release/novasdr-server -c config.json -r receivers.json
+rtl_sdr -g 48 -f 100900000 -s 2048000 - | ./target/release/novasdr-server -c config/config.json -r config/receivers.json
 
 # HackRF
-hackrf_transfer -r - -f 100900000 -s 8000000 | ./target/release/novasdr-server -c config.json -r receivers.json
+hackrf_transfer -r - -f 100900000 -s 8000000 | ./target/release/novasdr-server -c config/config.json -r config/receivers.json
 ```
 
 </details>

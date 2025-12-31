@@ -2,15 +2,16 @@
 
 NovaSDR uses **two JSON files**:
 
-- `config.json`: global server/WebSDR settings
-- `receivers.json`: receiver-specific DSP + input settings
+- `config/config.json`: global server/WebSDR settings
+- `config/receivers.json`: receiver-specific DSP + input settings
 
-NovaSDR also optionally reads additional JSON files from the **same directory as `config.json`**:
+NovaSDR also optionally reads additional JSON files from `config/overlays/` next to `config/config.json`.
+If the files are missing, NovaSDR creates defaults on startup (empty markers; a basic band plan).
 
-- `markers.json`: static frequency markers shown in the UI
-- `bands.json`: band plan overlays and "jump to band" entries
+- `config/overlays/markers.json`: static frequency markers shown in the UI
+- `config/overlays/bands.json`: band plan overlays and "jump to band" entries
 
-## `config.json`
+## `config/config.json`
 
 ### `server`
 
@@ -20,7 +21,7 @@ NovaSDR also optionally reads additional JSON files from the **same directory as
 | `host` | string | `"0.0.0.0"` | Bind address |
 | `html_root` | string | `"html/"` | Static UI directory (e.g. `frontend/dist/`) |
 | `otherusers` | int | `1` | Enables "other users" overlays (`/events` `signal_changes`) |
-| `threads` | int | `1` | Currently reserved (Tokio runtime handles concurrency) |
+| `threads` | int | `1` | Tokio worker thread count (`1` is valid; clamped to available CPU cores) |
 
 ### `websdr`
 
@@ -46,14 +47,15 @@ Enforced at WebSocket connection time. When the limit is reached, new connection
 | `audio` | int | `1000` |
 | `waterfall` | int | `1000` |
 | `events` | int | `1000` |
+| `ws_per_ip` | int | `50` |
 
 ### `active_receiver_id`
 
 | Key | Type | Default | Notes |
 |---|---:|---:|---|
-| `active_receiver_id` | string | (required if multiple receivers) | Selects a receiver by `id` from `receivers.json` |
+| `active_receiver_id` | string | (required if multiple receivers) | Selects a receiver by `id` from `config/receivers.json` |
 
-## `receivers.json`
+## `config/receivers.json`
 
 Top-level:
 
@@ -77,9 +79,8 @@ Each entry in `receivers[]`:
 | `frequency` | int | yes | Center frequency (Hz) |
 | `signal` | `"iq"` \| `"real"` | yes | Determines FFT layout |
 | `fft_size` | int | no | Must be power-of-two for the FFT engine |
-| `fft_threads` | int | no | FFT thread count (currently advisory) |
 | `brightness_offset` | int | no | Waterfall visual offset |
-| `audio_sps` | int | no | Target audio rate; used to derive `audio_max_fft_size` |
+| `audio_sps` | int | no | Target audio passband rate; used to derive `audio_max_fft_size` and limits how wide the tuned audio window can be. Must be `<= 48000`. The backend FLAC stream uses this sample rate; the browser resamples for playback and caps output to 48 kHz. |
 | `waterfall_size` | int | no | Target waterfall width at client; drives downsample level selection |
 | `waterfall_compression` | `"zstd"` | no | Only `zstd` supported |
 | `audio_compression` | `"flac"` | no | Only `flac` supported |
@@ -115,13 +116,21 @@ Extra keys supported for `{"kind":"soapysdr", ...}`:
 | Key | Type | Notes |
 |---|---:|---|
 | `frequency` | int | `-1` means "center" |
-| `modulation` | string | `USB`, `LSB`, `AM`, `SAM`, `FM`, `WBFM` |
+| `modulation` | string | `USB`, `LSB`, `AM`, `SAM`, `FM`, `FMC`, `WBFM` |
 
 The backend clamps the derived default `(l,r)` audio window to `audio_max_fft_size` so `/audio` always starts.
+
+Default audio window shapes (derived from `defaults.modulation`):
+- `USB`: `+300..+3000 Hz` relative to the tuned carrier
+- `LSB`: `-3000..-300 Hz` relative to the tuned carrier
+- `AM` / `SAM` / `FM`: `Â±5 kHz`
+- `FMC`: `Â±5 kHz` (frontend applies an extra ~300 Hz high-pass to reduce CTCSS)
+- `WBFM`: `Â±96 kHz` (default only; usable width is limited by `audio_sps`)
 
 ## `bands.json`
 
 This file is optional. When present, the UI uses it for band overlays and the band jump menu.
+Location: `config/overlays/bands.json` next to `config/config.json`.
 
 Supported shapes:
 
@@ -133,6 +142,7 @@ Only `name`, `startHz`, and `endHz` are required. `color` is optional.
 ## `markers.json`
 
 This file is optional. When present, the UI shows markers in the waterfall scale.
+Location: `config/overlays/markers.json` next to `config/config.json`.
 
 The supported schema is documented in the UI code (it accepts multiple key aliases), but the most direct form is:
 

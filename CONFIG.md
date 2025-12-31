@@ -2,17 +2,21 @@
 
 NovaSDR reads two JSON files by default:
 
-- `config.json` (global server/WebSDR settings)
-- `receivers.json` (receiver DSP + input settings)
+- `config/config.json` (global server/WebSDR settings)
+- `config/receivers.json` (receiver DSP + input settings)
 
 If you prefer an interactive wizard, run:
 
-- `novasdr-server setup -c config.json -r receivers.json`
+- `novasdr-server setup -c config/config.json -r config/receivers.json`
+- `novasdr-server configure -c config/config.json -r config/receivers.json` (edit an existing config with the same wizard)
 
-NovaSDR also optionally reads additional JSON files from the same directory as `config.json`:
+NovaSDR also optionally reads additional JSON files from `config/overlays/` next to `config/config.json`.
+If the files are missing, NovaSDR creates defaults on startup (empty markers; a basic band plan).
 
-- `markers.json` (UI markers; hot-reloaded about once per minute)
-- `bands.json` (band plan overlays and band jump list; hot-reloaded about once per minute)
+- `config/overlays/markers.json` (UI markers; hot-reloaded about once per minute)
+- `config/overlays/bands.json` (band plan overlays and band jump list; hot-reloaded about once per minute)
+
+You can edit/reset these overlays from the setup wizard (`setup` / `configure`), or by editing the files directly.
 
 The Rust backend supports:
 - `receivers[].input.waterfall_compression = "zstd"`
@@ -32,18 +36,18 @@ The registration payload includes server name, antenna, grid locator, hostname, 
 
 ## Minimal working config
 
-`config.json`:
+`config/config.json`:
 
 ```json
 {
   "server": { "host": "0.0.0.0", "port": 9002, "html_root": "frontend/dist/", "otherusers": 1, "threads": 1 },
   "websdr": { "name": "NovaSDR", "operator": "operator", "email": "operator@example.com", "grid_locator": "-", "chat_enabled": true },
-  "limits": { "audio": 1000, "waterfall": 1000, "events": 1000 },
+  "limits": { "audio": 1000, "waterfall": 1000, "events": 1000, "ws_per_ip": 50 },
   "active_receiver_id": "rx0"
 }
 ```
 
-`receivers.json`:
+`config/receivers.json`:
 
 ```json
 {
@@ -86,6 +90,8 @@ Some runtime values are derived from the configuration:
 - `audio_max_fft_size`:
   - `ceil(audio_sps * fft_size / sps / 4) * 4`
 
+`audio_sps` must be `<= 48000`.
+
 The server clamps the default audio window (`receivers[].input.defaults`) to fit into `audio_max_fft_size` so audio always starts.
 
 ## Input sample formats
@@ -103,7 +109,7 @@ Match this to the selected input source (stdin tool output or SoapySDR device fo
 
 NovaSDR supports multiple sample sources. Select the source via `receivers[].input.driver.kind`.
 
-NovaSDR can be configured with **multiple receivers** in `receivers.json`. The server runs one DSP pipeline per receiver and the frontend can switch between them at runtime.
+NovaSDR can be configured with **multiple receivers** in `config/receivers.json`. The server runs one DSP pipeline per receiver and the frontend can switch between them at runtime.
 
 Constraints:
 
@@ -114,7 +120,7 @@ Constraints:
 
 SoapySDR input is available behind the `soapysdr` feature flag.
 
-Example `receivers.json` snippet:
+Example `config/receivers.json` snippet:
 
 ```json
 {
@@ -143,7 +149,7 @@ This is the default mode and expects raw sample bytes on standard input.
 
 Example:
 
-- `rtl_sdr -g 48 -f 100900000 -s 2048000 - | ./target/release/novasdr-server -c config.json -r receivers.json`
+- `rtl_sdr -g 48 -f 100900000 -s 2048000 - | ./target/release/novasdr-server -c config/config.json -r config/receivers.json`
 
 <details>
 <summary><strong>Choosing a sensible FFT size</strong></summary>

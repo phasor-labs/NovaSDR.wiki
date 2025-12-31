@@ -26,7 +26,7 @@ CI runs on pull requests targeting `main` or `develop` and validates:
 - formatting (`cargo fmt --check`)
 - unit tests (`cargo test`)
 - lint (`cargo clippy --workspace --all-targets -- -D warnings`)
-- compile-only check for the optional clFFT feature (`cargo check -p novasdr-server --features clfft`)
+- compile-only check for SoapySDR + clFFT (`cargo check -p novasdr-server --features "soapysdr,clfft"`)
 
 ## Releases
 

@@ -26,7 +26,9 @@ The server accepts demodulation changes from the frontend:
 ```
 
 Supported mode strings:
-- `USB`, `LSB`, `AM`, `FM`, `SAM`
+- `USB`, `LSB`, `AM`, `FM`, `FMC`, `SAM`
+
+`FMC` is an alias of `FM` on the backend (the extra CTCSS reduction is a frontend audio filter).
 
 ## Squelch (auto, frequency-domain)
 

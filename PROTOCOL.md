@@ -20,7 +20,7 @@ On `/audio` and `/waterfall`, the first WebSocket message is a JSON object conta
 - `waterfall_compression` (`"zstd"`)
 - `audio_compression` (`"flac"`)
 - `overlap`, `fft_overlap` (both `fft_size/2` for the 50 percent overlap model)
-- `markers` (stringified JSON; optional file `markers.json`)
+- `markers` (stringified JSON; optional file `config/overlays/markers.json`)
 
 This settings message may be sent again later (for example after a receiver switch via `cmd = "receiver"`). The frontend expects a settings message before any subsequent binary stream restart.
 
@@ -33,6 +33,9 @@ Clients send JSON objects with `cmd`:
 - `mute` (`mute`)
 - `agc` (`speed`, optional `attack`, optional `release`)
 - `chat` (`username`, `message`, optional `user_id`, optional `reply_to_id`, optional `reply_to_username`)
+
+Notes:
+- For `/audio`, `m` is the tuned center bin and may be outside the selected window (for example SSB low-cut windows like USB `+300..+3000 Hz` or LSB `-3000..-300 Hz` relative to `m`).
 
 ## `/waterfall` binary frames
 
