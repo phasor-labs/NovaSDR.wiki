@@ -11,8 +11,8 @@
 ## Repository checkout
 
 ```bash
-git clone https://github.com/Steven9101/novasdr-develop.git
-cd novasdr-develop
+git clone --recurse-submodules https://github.com/Steven9101/NovaSDR.git
+cd NovaSDR
 ```
 
 ## Backend
@@ -66,6 +66,53 @@ Select platform/device (optional):
 
 - `NOVASDR_OPENCL_PLATFORM=0`
 - `NOVASDR_OPENCL_DEVICE=0`
+
+</details>
+
+<details>
+<summary><strong>VkFFT (Vulkan) acceleration (Raspberry Pi 4 / Vulkan GPUs)</strong></summary>
+
+NovaSDR can optionally use `VkFFT` for the forward FFT when `input.accelerator = "vkfft"` and the backend is built with the `vkfft` feature.
+
+Build:
+
+```bash
+cargo build -p novasdr-server --release --features "soapysdr,vkfft"
+```
+
+Notes:
+
+- Linux only.
+- Requires a Vulkan-capable driver/stack.
+- Uses a small C++ wrapper built at compile time (requires a C++ toolchain).
+- Real-input forward FFT currently falls back to CPU when `vkfft` is selected.
+- Waterfall quantization/downsampling can also run on the GPU, but it is scheduled off the DSP critical path (it runs on the dedicated waterfall worker thread when available).
+
+Example packages (Debian / Raspberry Pi OS):
+
+```bash
+sudo apt-get install -y --no-install-recommends \
+  libvkfft-dev \
+  libvulkan-dev \
+  glslang-dev \
+  spirv-tools \
+  pkg-config \
+  g++
+```
+
+Raspberry Pi 4 notes:
+
+- The Pi 4 GPU is limited; expect lower sustainable sample rates than a desktop GPU.
+- A known-good baseline is `sps = 4000000` with SDRplay (SoapySDRPlay) and `accelerator = "vkfft"`.
+- Verify Vulkan is working:
+
+```bash
+vulkaninfo | grep -E 'deviceName|driverInfo' || true
+```
+
+Select Vulkan device (optional):
+
+- `NOVASDR_VULKAN_DEVICE=0` (or `1`, etc.)
 
 </details>
 
@@ -178,6 +225,6 @@ rtl_sdr -g 48 -f 100900000 -s 2048000 - | ./target/release/novasdr-server -c con
 
 ### WebSockets do not connect behind a reverse proxy
 
-See [Operations](\OPERATIONS) for the required proxy headers.
+See [Operations](OPERATIONS) for the required proxy headers.
 
 </details>

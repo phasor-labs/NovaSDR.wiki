@@ -3,7 +3,7 @@
 <h1 align="center">NovaSDR</h1>
 
 <p align="center">
-  <a href="https://github.com/Steven9101/novasdr-develop/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/badge/license-GPL--3.0--only-blue"></a>
+  <a href="https://github.com/Steven9101/NovaSDR/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/badge/license-GPL--3.0--only-blue"></a>
   <img alt="Backend" src="https://img.shields.io/badge/backend-Rust-orange">
   <img alt="Audio" src="https://img.shields.io/badge/audio-FLAC-informational">
   <img alt="Waterfall" src="https://img.shields.io/badge/waterfall-Zstd-informational">
@@ -45,17 +45,17 @@ hackrf_transfer -r - -f 100900000 -s 8000000 | ./target/release/novasdr-server -
 
 ## What to read next
 
-- Installation and runtime prerequisites: [Building](\BUILDING)
-- How configuration maps to runtime behavior: [Configuration](\CONFIG)
-- All configuration keys: [Configuration Reference](\CONFIG_REFERENCE)
-- Wire contract between UI and backend: [Protocol](\PROTOCOL)
-- Chat UI behavior (username, tokens, URL params): [Chat](\CHAT)
-- How the backend is structured: [Architecture](\ARCHITECTURE)
-- Signal processing details: [DSP](\DSP), [Audio](\AUDIO), [Waterfall](\WATERFALL)
-- Deployment guidance: [Operations](\OPERATIONS)
-- Known issues and fixes: [Troubleshooting](\TROUBLESHOOTING)
-- Licensing and attribution: [Licensing](\LICENSING), [Third-party](\THIRD_PARTY)
-- Contributing (fork-first): [Contributing](\CONTRIBUTING)
+- Installation and runtime prerequisites: [Building](BUILDING)
+- How configuration maps to runtime behavior: [Configuration](CONFIG)
+- All configuration keys: [Configuration Reference](CONFIG_REFERENCE)
+- Wire contract between UI and backend: [Protocol](PROTOCOL)
+- Chat UI behavior (username, tokens, URL params): [Chat](CHAT)
+- How the backend is structured: [Architecture](ARCHITECTURE)
+- Signal processing details: [DSP](DSP), [Audio](AUDIO), [Waterfall](WATERFALL)
+- Deployment guidance: [Operations](OPERATIONS)
+- Known issues and fixes: [Troubleshooting](TROUBLESHOOTING)
+- Licensing and attribution: [Licensing](LICENSING), [Third-party](THIRD_PARTY)
+- Contributing (fork-first): [Contributing](CONTRIBUTING)
 
 ## System overview
 
@@ -80,5 +80,5 @@ sequenceDiagram
 
 The repository `docs/` directory is synced into the GitHub wiki using:
 
-- Linux/macOS: `tools/publish_wiki.sh Steven9101/novasdr-develop`
-- Windows (PowerShell): `powershell -ExecutionPolicy Bypass -File tools/publish_wiki.ps1 -RepoSlug Steven9101/novasdr-develop`
+- Linux/macOS: `tools/publish_wiki.sh Steven9101/NovaSDR`
+- Windows (PowerShell): `powershell -ExecutionPolicy Bypass -File tools/publish_wiki.ps1 -RepoSlug Steven9101/NovaSDR`

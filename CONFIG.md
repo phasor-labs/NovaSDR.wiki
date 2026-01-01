@@ -21,7 +21,7 @@ You can edit/reset these overlays from the setup wizard (`setup` / `configure`),
 The Rust backend supports:
 - `receivers[].input.waterfall_compression = "zstd"`
 - `receivers[].input.audio_compression = "flac"`
-- `receivers[].input.accelerator = "none"` (or `clfft` with the `clfft` feature)
+- `receivers[].input.accelerator = "none"` (or `clfft` with the `clfft` feature; or `vkfft` with the `vkfft` feature)
 
 ## Online listing registration
 
@@ -40,7 +40,7 @@ The registration payload includes server name, antenna, grid locator, hostname, 
 
 ```json
 {
-  "server": { "host": "0.0.0.0", "port": 9002, "html_root": "frontend/dist/", "otherusers": 1, "threads": 1 },
+  "server": { "host": "0.0.0.0", "port": 9002, "html_root": "frontend/dist/", "otherusers": 1, "threads": 0 },
   "websdr": { "name": "NovaSDR", "operator": "operator", "email": "operator@example.com", "grid_locator": "-", "chat_enabled": true },
   "limits": { "audio": 1000, "waterfall": 1000, "events": 1000, "ws_per_ip": 50 },
   "active_receiver_id": "rx0"
@@ -76,6 +76,8 @@ The registration payload includes server name, antenna, grid locator, hostname, 
 
 > [!NOTE]
 > `server.html_root` must point to the built frontend output directory (typically `frontend/dist/`).
+>
+> `server.threads = 0` enables an auto-selected Tokio worker thread count based on available CPU cores.
 
 ## Important derived values
 
@@ -137,7 +139,9 @@ Example `config/receivers.json` snippet:
       "agc": false,
       "gain": 35.0,
       "gains": { "LNA": 30.0 },
-      "settings": { "biastee": "true" }
+      "settings": { "biastee": "true" },
+      "stream_args": { "buffers": "16", "bufflen": "131072" },
+      "rx_buffer_samples": 131072
     }
   }
 }
@@ -193,7 +197,7 @@ In practice, for 10-30 MSPS, `fft_size` in the **500k-1M** range is a common swe
 1. Start with a larger FFT at high sample rates (10-30 MSPS: 500k-1M), then adjust based on CPU/GPU load.
 2. Use `accelerator = "clfft"` (GPU) for high sample rates (requires `--features clfft`).
 3. Monitor logs for `waterfall frame skip` to see how much work is being throttled under load.
-4. See [TROUBLESHOOTING.md](\TROUBLESHOOTING) for tuning guidance.
+4. See [TROUBLESHOOTING.md](TROUBLESHOOTING) for tuning guidance.
 
 If you are unsure, start with `131072` at `sps` up to 3 MSPS, then tune based on CPU usage and logs.
 

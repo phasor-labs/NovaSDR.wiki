@@ -11,6 +11,9 @@ This document describes installing NovaSDR on Linux/macOS using the provided ins
 OpenCL (clFFT) is part of the recommended build. NovaSDR uses OpenCL only when built with the `clfft` feature and when a compatible OpenCL runtime is available.
 When building with `--features clfft`, you also need the `clFFT` library installed (the installer attempts to install it via your package manager; see `NOVA_CLFFT`).
 
+VkFFT (Vulkan) is an optional Linux-only accelerator. NovaSDR uses it only when built with the `vkfft` feature and when a Vulkan-capable driver/stack is available.
+When building with `--features vkfft`, you also need `glslang` headers and SPIRV-Tools (the installer can attempt to install them; see `NOVA_VKFFT`).
+
 ## One-line installer (Linux/macOS)
 
 ```sh
@@ -22,9 +25,18 @@ The installer:
 - builds and installs SoapySDR from source
 - optionally installs OpenCL headers/runtime (where available)
 - optionally installs `clFFT` packages (required for `--features clfft` builds)
+- optionally installs Vulkan/glslang/SPIRV-Tools packages (required for `--features vkfft` builds)
 - optionally builds a SoapySDR device module from source
 - builds and installs NovaSDR from source
 - does not build the frontend unless requested (`NOVA_FRONTEND=build`)
+
+To enable VkFFT builds, set `NOVA_VKFFT=install` and answer **yes** when prompted for `--features vkfft`.
+
+Example (Raspberry Pi 4 / Debian/Raspberry Pi OS):
+
+```sh
+curl -fsSL https://novasdr.com/install.sh | NOVA_VKFFT=install sh
+```
 
 ### Distro packages (manual)
 
@@ -41,6 +53,7 @@ sudo apt-get update && sudo apt-get install -y --no-install-recommends \
   nodejs npm \
   ocl-icd-opencl-dev ocl-icd-libopencl1 \
   libclfft-dev \
+  libvkfft-dev libvulkan-dev glslang-dev spirv-tools \
   libusb-1.0-0-dev
 ```
 
@@ -128,7 +141,7 @@ Use `NOVA_REPO_URL` to point at a local path or alternative git URL:
 ```sh
 curl -fsSL https://novasdr.com/install.sh | \
   NOVA_INSTALL_METHOD=source \
-  NOVA_REPO_URL=/path/to/novasdr-develop \
+  NOVA_REPO_URL=/path/to/NovaSDR \
   sh
 ```
 

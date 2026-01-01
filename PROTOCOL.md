@@ -21,6 +21,7 @@ On `/audio` and `/waterfall`, the first WebSocket message is a JSON object conta
 - `audio_compression` (`"flac"`)
 - `overlap`, `fft_overlap` (both `fft_size/2` for the 50 percent overlap model)
 - `markers` (stringified JSON; optional file `config/overlays/markers.json`)
+- `bands` (stringified JSON; optional file `config/overlays/bands.json`)
 
 This settings message may be sent again later (for example after a receiver switch via `cmd = "receiver"`). The frontend expects a settings message before any subsequent binary stream restart.
 

@@ -21,7 +21,7 @@ If the files are missing, NovaSDR creates defaults on startup (empty markers; a 
 | `host` | string | `"0.0.0.0"` | Bind address |
 | `html_root` | string | `"html/"` | Static UI directory (e.g. `frontend/dist/`) |
 | `otherusers` | int | `1` | Enables "other users" overlays (`/events` `signal_changes`) |
-| `threads` | int | `1` | Tokio worker thread count (`1` is valid; clamped to available CPU cores) |
+| `threads` | int | `0` | Tokio worker thread count (`0` = auto; clamped to available CPU cores) |
 
 ### `websdr`
 
@@ -84,7 +84,7 @@ Each entry in `receivers[]`:
 | `waterfall_size` | int | no | Target waterfall width at client; drives downsample level selection |
 | `waterfall_compression` | `"zstd"` | no | Only `zstd` supported |
 | `audio_compression` | `"flac"` | no | Only `flac` supported |
-| `accelerator` | `"none"` \| `"clfft"` | no | `clfft` requires building with `--features clfft` |
+| `accelerator` | `"none"` \| `"clfft"` \| `"vkfft"` | no | `clfft` requires building with `--features clfft`; `vkfft` requires building with `--features vkfft` |
 | `smeter_offset` | int | no | UI-only offset |
 
 ### `receivers[].input.driver`
@@ -110,6 +110,8 @@ Extra keys supported for `{"kind":"soapysdr", ...}`:
 | `gain` | number | Sets overall RX gain in dB |
 | `gains` | object | Per-gain-element dB values (keys must match `Device::list_gains`) |
 | `settings` | object | Raw SoapySDR device settings (written via `write_setting`) |
+| `stream_args` | object | Raw SoapySDR stream arguments (passed to `Device::rx_stream_args`) |
+| `rx_buffer_samples` | int | Internal SoapySDR read buffer size in samples (per `readStream` call). Larger values reduce call overhead and can reduce overflows at high sample rates. |
 
 ### `receivers[].input.defaults`
 
