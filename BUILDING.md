@@ -133,6 +133,7 @@ Notes:
 - Requires a SoapySDR device module for your SDR (e.g. `SoapyRTLSDR` for RTL-SDR).
 - Requires `pkg-config` (and a `SoapySDR.pc`) so the build can find headers/libs.
 - Requires `libclang` (bindgen runs at build time). On Ubuntu/Debian this is typically `clang` + `libclang-dev`.
+  - In CI/cross builds, the bindgen step runs on the build machine. Ensure the build environment has a working `libclang.so` and, if necessary, set `LIBCLANG_PATH` to the directory containing it (for example via `llvm-config --libdir`).
 - This feature is intended primarily for Linux; Windows support depends on your SoapySDR install/toolchain.
 
 ### SoapySDR (from source, Debian/Ubuntu)
