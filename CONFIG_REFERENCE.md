@@ -128,9 +128,9 @@ The backend clamps the derived default `(l,r)` audio window to `audio_max_fft_si
 Default audio window shapes (derived from `defaults.modulation`):
 - `USB`: `+ssb_lowcut_hz..+ssb_highcut_hz` relative to the tuned carrier (defaults: `+300..+3000 Hz`)
 - `LSB`: `-ssb_highcut_hz..-ssb_lowcut_hz` relative to the tuned carrier (defaults: `-3000..-300 Hz`)
-- `AM` / `SAM` / `FM`: `Â±5 kHz`
-- `FMC`: `Â±5 kHz` (frontend applies an extra ~300 Hz high-pass to reduce CTCSS)
-- `WBFM`: `Â±96 kHz` (default only; usable width is limited by `audio_sps`)
+- `AM` / `SAM` / `FM`: `±5 kHz`
+- `FMC`: `±5 kHz` (frontend applies an extra ~300 Hz high-pass to reduce CTCSS)
+- `WBFM`: `±96 kHz` (default only; usable width is limited by `audio_sps`)
 
 ## `bands.json`
 

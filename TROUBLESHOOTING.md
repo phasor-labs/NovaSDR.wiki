@@ -51,7 +51,7 @@ Reduce:
 
 ## Input underruns at high sample rates
 
-At very high sample rates, the DSP loop has less time per FFT frame. If the server canâ€™t keep up, youâ€™ll see dropped frames and stuttering.
+At very high sample rates, the DSP loop has less time per FFT frame. If the server can’t keep up, you’ll see dropped frames and stuttering.
 
 Each FFT frame must be processed within a time window determined by:
 

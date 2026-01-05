@@ -76,7 +76,7 @@ See: `crates/novasdr-core/src/protocol.rs` (`AudioPacket`)
 
 ## 16-bit FLAC
 
-For bandwidth and compatibility with the existing frontend decoder, the backend produces 16â€‘bit mono FLAC.
+For bandwidth and compatibility with the existing frontend decoder, the backend produces 16‑bit mono FLAC.
 
 - DSP produces `f32` audio samples.
 - Samples are quantized to signed 16-bit centered PCM.
