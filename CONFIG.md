@@ -20,7 +20,7 @@ You can edit/reset these overlays from the setup wizard (`setup` / `configure`),
 
 The Rust backend supports:
 - `receivers[].input.waterfall_compression = "zstd"`
-- `receivers[].input.audio_compression = "flac"`
+- `receivers[].input.audio_compression = "adpcm"`
 - `receivers[].input.accelerator = "none"` (or `clfft` with the `clfft` feature; or `vkfft` with the `vkfft` feature)
 
 ## Online listing registration
@@ -40,9 +40,10 @@ The registration payload includes server name, antenna, grid locator, hostname, 
 
 ```json
 {
-  "server": { "host": "0.0.0.0", "port": 9002, "html_root": "frontend/dist/", "otherusers": 1, "threads": 0 },
+  "server": { "host": "[::]", "port": 9002, "html_root": "frontend/dist/", "otherusers": 1, "threads": 0 },
   "websdr": { "name": "NovaSDR", "operator": "operator", "email": "operator@example.com", "grid_locator": "-", "chat_enabled": true },
   "limits": { "audio": 1000, "waterfall": 1000, "events": 1000, "ws_per_ip": 50 },
+  "updates": { "check_on_startup": true, "github_repo": "Steven9101/NovaSDR" },
   "active_receiver_id": "rx0"
 }
 ```
@@ -63,7 +64,7 @@ The registration payload includes server name, antenna, grid locator, hostname, 
         "audio_sps": 12000,
         "waterfall_size": 1024,
         "waterfall_compression": "zstd",
-        "audio_compression": "flac",
+        "audio_compression": "adpcm",
         "accelerator": "none",
         "smeter_offset": 0,
         "driver": { "kind": "stdin", "format": "u8" },
@@ -100,8 +101,8 @@ The server clamps the default audio window (`receivers[].input.defaults`) to fit
 
 By default, NovaSDR uses:
 
-- `USB`: `+300..+3000 Hz`
-- `LSB`: `-3000..-300 Hz`
+- `USB`: `+100..+2800 Hz`
+- `LSB`: `-2800..-100 Hz`
 
 To override that per receiver, add `ssb_lowcut_hz` / `ssb_highcut_hz` under `receivers[].input.defaults`:
 

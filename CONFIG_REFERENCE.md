@@ -18,8 +18,8 @@ If the files are missing, NovaSDR creates defaults on startup (empty markers; a 
 | Key | Type | Default | Notes |
 |---|---:|---:|---|
 | `port` | int | `9002` | Listen port |
-| `host` | string | `"0.0.0.0"` | Bind address |
-| `html_root` | string | `"html/"` | Static UI directory (e.g. `frontend/dist/`) |
+| `host` | string | `"[::]"` | Bind address |
+| `html_root` | string | `"frontend/dist/"` | Static UI directory (e.g. `frontend/dist/`) |
 | `otherusers` | int | `1` | Enables "other users" overlays (`/events` `signal_changes`) |
 | `threads` | int | `0` | Tokio worker thread count (`0` = auto; clamped to available CPU cores) |
 
@@ -48,6 +48,20 @@ Enforced at WebSocket connection time. When the limit is reached, new connection
 | `waterfall` | int | `1000` |
 | `events` | int | `1000` |
 | `ws_per_ip` | int | `50` |
+
+### `updates`
+
+NovaSDR can check GitHub releases on startup and emit a prominent console notice when a newer version exists.
+It does not auto-update.
+
+| Key | Type | Default | Notes |
+|---|---:|---:|---|
+| `check_on_startup` | bool | `true` | When `false`, disables the startup update check |
+| `github_repo` | string | `"Steven9101/NovaSDR"` | Repo to check (format: `owner/name`) |
+
+If an update is available, NovaSDR prints a prominent console message with the release URL. Updating is manual:
+- Official release builds: download the newest release binary and replace the installed binary.
+- Source builds: `git pull` then rebuild (`cargo build -p novasdr-server --release` with your usual `--features`).
 
 ### `active_receiver_id`
 
@@ -80,10 +94,10 @@ Each entry in `receivers[]`:
 | `signal` | `"iq"` \| `"real"` | yes | Determines FFT layout |
 | `fft_size` | int | no | Must be power-of-two for the FFT engine |
 | `brightness_offset` | int | no | Waterfall visual offset |
-| `audio_sps` | int | no | Target audio passband rate; used to derive `audio_max_fft_size` and limits how wide the tuned audio window can be. Must be `<= 48000`. The backend FLAC stream uses this sample rate; the browser resamples for playback and caps output to 48 kHz. |
+| `audio_sps` | int | no | Target audio passband rate; used to derive `audio_max_fft_size` and limits how wide the tuned audio window can be. Must be `<= 48000`. The browser resamples for playback and caps output to 48 kHz. |
 | `waterfall_size` | int | no | Target waterfall width at client; drives downsample level selection |
 | `waterfall_compression` | `"zstd"` | no | Only `zstd` supported |
-| `audio_compression` | `"flac"` | no | Only `flac` supported |
+| `audio_compression` | `"adpcm"` | no | Supported: `adpcm` |
 | `accelerator` | `"none"` \| `"clfft"` \| `"vkfft"` | no | `clfft` requires building with `--features clfft`; `vkfft` requires building with `--features vkfft` |
 | `smeter_offset` | int | no | UI-only offset |
 
@@ -119,15 +133,15 @@ Extra keys supported for `{"kind":"soapysdr", ...}`:
 |---|---:|---|
 | `frequency` | int | `-1` means "center" |
 | `modulation` | string | `USB`, `LSB`, `AM`, `SAM`, `FM`, `FMC`, `WBFM` |
-| `ssb_lowcut_hz` | int | Optional. Default `300`. Only used when `modulation` is `USB`/`LSB`. |
-| `ssb_highcut_hz` | int | Optional. Default `3000`. Only used when `modulation` is `USB`/`LSB`. Must be `> ssb_lowcut_hz`. |
+| `ssb_lowcut_hz` | int | Optional. Default `100`. Only used when `modulation` is `USB`/`LSB`. |
+| `ssb_highcut_hz` | int | Optional. Default `2800`. Only used when `modulation` is `USB`/`LSB`. Must be `> ssb_lowcut_hz`. |
 | `squelch_enabled` | bool | Optional. Default `false`. If `true`, the UI may enable squelch automatically on first connect. |
 
 The backend clamps the derived default `(l,r)` audio window to `audio_max_fft_size` so `/audio` always starts.
 
 Default audio window shapes (derived from `defaults.modulation`):
-- `USB`: `+ssb_lowcut_hz..+ssb_highcut_hz` relative to the tuned carrier (defaults: `+300..+3000 Hz`)
-- `LSB`: `-ssb_highcut_hz..-ssb_lowcut_hz` relative to the tuned carrier (defaults: `-3000..-300 Hz`)
+- `USB`: `+ssb_lowcut_hz..+ssb_highcut_hz` relative to the tuned carrier (defaults: `+100..+2800 Hz`)
+- `LSB`: `-ssb_highcut_hz..-ssb_lowcut_hz` relative to the tuned carrier (defaults: `-2800..-100 Hz`)
 - `AM` / `SAM` / `FM`: `±5 kHz`
 - `FMC`: `±5 kHz` (frontend applies an extra ~300 Hz high-pass to reduce CTCSS)
 - `WBFM`: `±96 kHz` (default only; usable width is limited by `audio_sps`)
