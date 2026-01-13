@@ -43,7 +43,7 @@ If NovaSDR is running behind a reverse proxy (for example terminating HTTPS on p
 ```json
 {
   "server": { "host": "[::]", "port": 9002, "html_root": "frontend/dist/", "otherusers": 1, "threads": 0 },
-  "websdr": { "name": "NovaSDR", "operator": "operator", "email": "operator@example.com", "grid_locator": "-", "chat_enabled": true, "public_port": 9002 },
+  "websdr": { "name": "NovaSDR", "operator": "operator", "email": "operator@example.com", "grid_locator": "-", "chat_enabled": true },
   "limits": { "audio": 1000, "waterfall": 1000, "events": 1000, "ws_per_ip": 50 },
   "updates": { "check_on_startup": true, "github_repo": "Steven9101/NovaSDR" },
   "active_receiver_id": "rx0"
@@ -103,30 +103,43 @@ The server clamps the default audio window (`receivers[].input.defaults`) to fit
 
 NovaSDR can show an operator-configured expandable panel in the UI header (receiver details + optional images/widgets).
 
-Add `websdr.header_panel` in `config/config.json`:
+Configure it via an overlay file next to `config/config.json`:
+
+- File: `config/overlays/header_panel.json`
+- It is created automatically on startup if missing.
+
+Images should be placed in the static UI root (`server.html_root`, typically `frontend/dist/`).
+If the file exists as `frontend/dist/test.png`, reference it as `"test.png"` in the config.
+
+Example `config/overlays/header_panel.json`:
 
 ```json
 {
-  "websdr": {
-    "header_panel": {
-      "enabled": true,
-      "title": "About this receiver",
-      "about": "Short description shown in the header.\nNewlines are preserved.",
-      "donation_url": "https://example.com/donate",
-      "donation_label": "Support this SDR",
-      "images": [
-        "/assets/station-1.jpg",
-        "/assets/station-2.jpg"
-      ],
-      "widgets": {
-        "hamqsl": true,
-        "blitzortung_embed_url": ""
-      }
-    }
+  "enabled": true,
+  "title": "About this receiver",
+  "about": "Short description shown in the header.\nNewlines are preserved.",
+
+  "donation_enabled": true,
+  "donation_url": "https://example.com/donate",
+  "donation_label": "Support this SDR",
+
+  "items": [
+    { "label": "Receiver", "value": "My SDR" },
+    { "label": "Antenna", "value": "Dipole" }
+  ],
+
+  "images": ["station-1.png", "station-2.png"],
+  "widgets": {
+    "hamqsl": true,
+    "blitzortung": true
+  },
+  "lookups": {
+    "callsign": true,
+    "mwlist": true,
+    "shortwave_info": true
   }
 }
 ```
-
 ## Optional: USB/LSB default passband
 
 By default, NovaSDR uses:
