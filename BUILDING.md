@@ -4,6 +4,7 @@
 
 - Rust toolchain (stable)
 - Node.js + npm (frontend build)
+- Opus development/runtime library (`libopus` / `opus`)
 
 > [!TIP]
 > For best performance, use a native toolchain on Linux and build in `--release`.

@@ -20,7 +20,7 @@ You can edit/reset these overlays from the setup wizard (`setup` / `configure`),
 
 The Rust backend supports:
 - `receivers[].input.waterfall_compression = "zstd"`
-- `receivers[].input.audio_compression = "adpcm"`
+- `receivers[].input.audio_compression = "opus"` (recommended; `adpcm` also supported)
 - `receivers[].input.accelerator = "none"` (or `clfft` with the `clfft` feature; or `vkfft` with the `vkfft` feature)
 
 ## Online listing registration
@@ -66,7 +66,7 @@ If NovaSDR is running behind a reverse proxy (for example terminating HTTPS on p
         "audio_sps": 12000,
         "waterfall_size": 1024,
         "waterfall_compression": "zstd",
-        "audio_compression": "adpcm",
+        "audio_compression": "opus",
         "accelerator": "none",
         "smeter_offset": 0,
         "driver": { "kind": "stdin", "format": "u8" },
